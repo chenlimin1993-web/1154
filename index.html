@@ -83,7 +83,7 @@ svg.px{display:block;shape-rendering:crispEdges}
 .brand-name{font-weight:800;font-size:16px;letter-spacing:1px;line-height:1.25;word-break:break-all}
 .sec{font-size:12px;font-weight:700;color:var(--side-mut);padding:10px 8px 4px;letter-spacing:2px}
 .nav{display:flex;align-items:center;gap:10px;width:100%;border:3px solid transparent;background:none;color:var(--side-ink);border-radius:9px;padding:7px 9px;cursor:pointer;font-weight:700;text-align:left;margin:2px 0}
-.nav:hover{background:var(--side-hi)}
+@media (hover:hover){.nav:hover{background:var(--side-hi)}}
 .nav.on{background:var(--card);color:var(--ink);border-color:var(--side-edge);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .nav .ico{flex:none;width:26px;height:26px;display:grid;place-items:center}
 .side-foot{margin-top:auto;padding-top:10px;border-top:2px dashed rgba(255,250,240,.25)}
@@ -125,9 +125,9 @@ svg.px{display:block;shape-rendering:crispEdges}
 .chk[aria-pressed=true]{background:var(--green)}
 .chk[aria-pressed=true]::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .x{width:30px;height:30px;flex:none;border:2px solid #e8a19d;color:#c0392b;background:#fff;border-radius:7px;cursor:pointer;font-weight:800;font-size:15px;line-height:1;padding:0}
-.x:hover{background:var(--red-bg)}
+@media (hover:hover){.x:hover{background:var(--red-bg)}}
 .ed{width:30px;height:30px;flex:none;border:2px solid #b9c8d6;color:var(--ink2);background:#fff;border-radius:7px;cursor:pointer;font-size:14px;padding:0}
-.ed:hover{background:var(--sea-bg)}
+@media (hover:hover){.ed:hover{background:var(--sea-bg)}}
 .empty{color:var(--ink3);font-weight:600;padding:10px 2px;font-size:14px}
 .muted{color:var(--ink3)}
 .small{font-size:13px}
@@ -179,17 +179,25 @@ select.inp{width:auto;flex:none;padding:7px 8px;cursor:pointer}
 .chip.on .dot::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
 .chip small{font-weight:700;color:var(--ink3);font-size:12px}
 
-/* ---------- week ---------- */
-.weeknav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.weeknav .lbl{font-weight:800;font-size:16px;min-width:180px;text-align:center}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.day{background:var(--card);border:3px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);padding:12px}
-.day.today{border-color:var(--coral-d);box-shadow:0 4px 0 rgba(232,105,58,.5)}
-.day-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
-.day-h .d{color:var(--ink3);font-size:13px}
-.day .form{margin-top:10px;flex-wrap:nowrap}
-.day .form .inp{padding:6px 9px}
-.day .form .inp.time{width:104px}
+/* ---------- tasks ---------- */
+.home-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:16px;align-items:start}
+.home-grid>.card{margin-bottom:0}
+.home-grid .tasks{grid-column:1;grid-row:1}
+.home-grid .rems{grid-column:2;grid-row:1}
+@media (max-width:1020px){.home-grid{grid-template-columns:minmax(0,1fr)}.home-grid .rems{grid-column:1;grid-row:1}.home-grid .tasks{grid-column:1;grid-row:2}.home-grid .rems.none{display:none}}
+.task-add{margin:2px 0 4px}
+.pick{display:inline-flex;gap:6px;flex:none}
+.pk{border:3px solid var(--line);border-radius:8px;background:#fff;color:#e03131;font-weight:900;font-size:17px;line-height:1;padding:7px 0;min-width:44px;cursor:pointer;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:1px}
+.pk.on{background:#ffe3de;border-color:#e03131;box-shadow:0 0 0 3px rgba(224,49,49,.18)}
+.pri{flex:none;min-width:2.3em;border:0;background:none;padding:2px 2px;cursor:pointer;color:#e03131;font-weight:900;font-size:19px;line-height:1;letter-spacing:1px;text-align:left;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif}
+@media (hover:hover){.pri:hover{background:#ffe3de;border-radius:5px}}
+.row.done .pri{color:#eba3a3}
+.row.task.p3:not(.done){border-color:#e03131;box-shadow:0 2px 0 rgba(224,49,49,.28)}
+.pri-mini{color:#e03131;font-weight:900;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:1px}
+.age{font-size:12px;color:var(--ink3);font-weight:800;white-space:nowrap;background:var(--gray-bg);border-radius:999px;padding:1px 8px}
+.fold{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink2);font-weight:800;padding:12px 2px 2px;cursor:pointer}
+.fold .tri{font-size:11px;transition:transform .15s}
+.fold[aria-expanded=true] .tri{transform:rotate(90deg)}
 
 /* ---------- habits ---------- */
 .habits{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
@@ -268,12 +276,14 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
   .topbar{padding:8px 10px;gap:8px}
   .topbar h1{font-size:18px}
   .topbar .crumb{display:none}
+  .topbar .crumb.keep{display:block;font-size:11px}
   .sync{padding:3px 9px;font-size:12px}
   .card{padding:13px 12px}
   .card-h h2{font-size:16px}
-  .days{grid-template-columns:minmax(0,1fr)}
+  .task-add .grow{flex-basis:100%}
+  .task-add .btn{flex:1}
+  .pk{min-width:42px}
   .habits{grid-template-columns:minmax(0,1fr)}
-  .weeknav .lbl{min-width:0;flex:1 1 100%;order:-1;text-align:left}
   .row{padding:7px 8px;gap:8px}
   .row .rm .ico{display:none}
   .stat{padding:5px 7px}
@@ -306,28 +316,28 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 `);let e=await s.signMessage(new TextEncoder().encode(t),`utf8`);if(!e||!(e instanceof Uint8Array))throw Error(`@supabase/auth-js: Wallet signMessage() API returned an recognized value`);n=e}}try{let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=web3`,{headers:this.headers,body:Object.assign({chain:`solana`,message:t,signature:B(n)},e.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options?.captchaToken}}:null),xform:X});if(i)throw i;if(!r||!r.session||!r.user){let e=new z;return this._returnResult({data:{user:null,session:null},error:e})}return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers(`SIGNED_IN`,r.session)),this._returnResult({data:Object.assign({},r),error:i})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async _exchangeCodeForSession(e,t){let n=t?.flowId!=null,r=n?ti(t?.flowId):V()?ti(Ur(window.location.href)[N]):null;n&&!r&&this._debug(`#_exchangeCodeForSession()`,`provided flowId is not a valid flow id`,t?.flowId);let{verifier:i,flowId:a}=n&&!r?{verifier:null,flowId:null}:await si(this.storage,this.storageKey,r),[o,s]=(i??``).split(`/`);try{if(!o&&this.flowType===`pkce`)throw new br;let{data:t,error:n}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=pkce`,{headers:this.headers,body:{auth_code:e,code_verifier:o},xform:X});if(await K(this.storage,this.storageKey,a),n)throw n;if(!t||!t.session||!t.user){let e=new z;return this._returnResult({data:{user:null,session:null,redirectType:null},error:e})}return t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(s===`recovery`?`PASSWORD_RECOVERY`:`SIGNED_IN`,t.session)),this._returnResult({data:Object.assign(Object.assign({},t),{redirectType:s??null}),error:n})}catch(e){if(await K(this.storage,this.storageKey,a),F(e))return this._returnResult({data:{user:null,session:null,redirectType:null},error:e});throw e}}async signInWithIdToken(e){try{let{options:t,provider:n,token:r,access_token:i,nonce:a}=e,{data:o,error:s}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=id_token`,{headers:this.headers,body:{provider:n,id_token:r,access_token:i,nonce:a,gotrue_meta_security:{captcha_token:t?.captchaToken}},xform:X});if(s)return this._returnResult({data:{user:null,session:null},error:s});if(!o||!o.session||!o.user){let e=new z;return this._returnResult({data:{user:null,session:null},error:e})}return o.session&&(await this._saveSession(o.session),await this._notifyAllSubscribers(`SIGNED_IN`,o.session)),this._returnResult({data:o,error:s})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithOtp(e){let t=null;try{if(`email`in e){let{email:n,options:r}=e,i=null,a=null;this.flowType===`pkce`&&([i,a,t]=await this._getCodeChallengeAndMethod());let{error:o}=await Y(this.fetch,`POST`,`${this.url}/otp`,{headers:this.headers,body:{email:n,data:r?.data??{},create_user:r?.shouldCreateUser??!0,gotrue_meta_security:{captcha_token:r?.captchaToken},code_challenge:i,code_challenge_method:a},redirectTo:this._maybeAppendFlowIdToRedirect(r?.emailRedirectTo,t)});return this._returnResult({data:{user:null,session:null},error:o})}if(`phone`in e){let{phone:t,options:n}=e,{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/otp`,{headers:this.headers,body:{phone:t,data:n?.data??{},create_user:n?.shouldCreateUser??!0,gotrue_meta_security:{captcha_token:n?.captchaToken},channel:n?.channel??`sms`}});return this._returnResult({data:{user:null,session:null,messageId:r?.message_id},error:i})}throw new gr(`You must provide either an email or phone number.`)}catch(e){if(await K(this.storage,this.storageKey,t),F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async verifyOtp(e){try{let t,n;`options`in e&&(t=e.options?.redirectTo,n=e.options?.captchaToken);let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/verify`,{headers:this.headers,body:Object.assign(Object.assign({},e),{gotrue_meta_security:{captcha_token:n}}),redirectTo:t,xform:X});if(i)throw i;if(!r)throw Error(`An error occurred on token verification.`);let a=r.session,o=r.user;return a?.access_token&&(await this._saveSession(a),await this._notifyAllSubscribers(e.type==`recovery`?`PASSWORD_RECOVERY`:`SIGNED_IN`,a)),this._returnResult({data:{user:o,session:a},error:null})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async signInWithSSO(e){let t=null;try{let n=null,r=null;this.flowType===`pkce`&&([n,r,t]=await this._getCodeChallengeAndMethod());let i=await Y(this.fetch,`POST`,`${this.url}/sso`,{body:Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({},`providerId`in e?{provider_id:e.providerId}:null),`domain`in e?{domain:e.domain}:null),{redirect_to:this._maybeAppendFlowIdToRedirect(e.options?.redirectTo,t)}),e?.options?.captchaToken?{gotrue_meta_security:{captcha_token:e.options.captchaToken}}:null),{skip_http_redirect:!0,code_challenge:n,code_challenge_method:r}),headers:this.headers,xform:Ti});return i.data?.url&&V()&&!e.options?.skipBrowserRedirect&&window.location.assign(i.data.url),this._returnResult(i)}catch(e){if(await K(this.storage,this.storageKey,t),F(e))return this._returnResult({data:null,error:e});throw e}}async reauthenticate(){return await this.initializePromise,this.lock==null?await this._reauthenticate():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._reauthenticate())}async _reauthenticate(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)throw n;if(!t)throw new R;let{error:r}=await Y(this.fetch,`GET`,`${this.url}/reauthenticate`,{headers:this.headers,jwt:t.access_token});return this._returnResult({data:{user:null,session:null},error:r})})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async resend(e){let t=null;try{let n=`${this.url}/resend`;if(`email`in e){let{email:r,type:i,options:a}=e,o=null,s=null;this.flowType===`pkce`&&([o,s,t]=await this._getCodeChallengeAndMethod());let{error:c}=await Y(this.fetch,`POST`,n,{headers:this.headers,body:{email:r,type:i,gotrue_meta_security:{captcha_token:a?.captchaToken},code_challenge:o,code_challenge_method:s},redirectTo:this._maybeAppendFlowIdToRedirect(a?.emailRedirectTo,t)});return c&&await K(this.storage,this.storageKey,t),this._returnResult({data:{user:null,session:null},error:c})}else if(`phone`in e){let{phone:t,type:r,options:i}=e,{data:a,error:o}=await Y(this.fetch,`POST`,n,{headers:this.headers,body:{phone:t,type:r,gotrue_meta_security:{captcha_token:i?.captchaToken}}});return this._returnResult({data:{user:null,session:null,messageId:a?.message_id},error:o})}throw new gr(`You must provide either an email or phone number and a type`)}catch(e){if(await K(this.storage,this.storageKey,t),F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async getSession(){return await this.initializePromise,this.lock==null?await this._useSession(async e=>e):await this._acquireLock(this.lockAcquireTimeout,async()=>this._useSession(async e=>e))}async _acquireLock(e,t){this._debug(`#_acquireLock`,`begin`,e);try{if(this.lockAcquired){let e=this.pendingInLock.length?this.pendingInLock[this.pendingInLock.length-1]:Promise.resolve(),n=(async()=>(await e,await t()))();return this.pendingInLock.push((async()=>{try{await n}catch{}})()),n}return await this.lock(`lock:${this.storageKey}`,e,async()=>{this._debug(`#_acquireLock`,`lock acquired for storage key`,this.storageKey);try{this.lockAcquired=!0;let e=t();for(this.pendingInLock.push((async()=>{try{await e}catch{}})()),await e;this.pendingInLock.length;){let e=[...this.pendingInLock];await Promise.all(e),this.pendingInLock.splice(0,e.length)}return await e}finally{this._debug(`#_acquireLock`,`lock released for storage key`,this.storageKey),this.lockAcquired=!1}})}finally{this._debug(`#_acquireLock`,`end`)}}async _useSession(e){this._debug(`#_useSession`,`begin`);try{return await e(await this.__loadSession())}finally{this._debug(`#_useSession`,`end`)}}async __loadSession(){this._debug(`#__loadSession()`,`begin`),this.lock!=null&&!this.lockAcquired&&this._debug(`#__loadSession()`,`used outside of an acquired lock!`,Error().stack);try{let e=null,t=await W(this.storage,this.storageKey);if(this._debug(`#getSession()`,`session from storage`,t),t!==null&&(this._isValidSession(t)?e=t:(this._debug(`#getSession()`,`session from storage is not valid`),await this._removeSession())),!e)return{data:{session:null},error:null};let n=e.expires_at?e.expires_at*1e3-Date.now()<cr:!1;if(this._debug(`#__loadSession()`,`session has${n?``:` not`} expired`,`expires_at`,e.expires_at),!n)return{data:{session:await this._hydrateSessionUser(e)},error:null};let{data:r,error:i}=await this._callRefreshToken(e.refresh_token);if(i){let e=await W(this.storage,this.storageKey);return e&&this._isValidSession(e)&&e.expires_at&&e.expires_at*1e3>Date.now()?this._returnResult({data:{session:await this._hydrateSessionUser(e)},error:null}):this._returnResult({data:{session:null},error:i})}return this._returnResult({data:{session:r},error:null})}finally{this._debug(`#__loadSession()`,`end`)}}async _hydrateSessionUser(e){if(this.userStorage){let t=await W(this.userStorage,this.storageKey+`-user`);e.user=t?.user?t.user:_i()}if(this.storage.isServer&&e.user&&!e.user.__isUserNotAvailableProxy){let t={value:this.suppressGetSessionWarning};e.user=vi(e.user,t),t.value&&(this.suppressGetSessionWarning=!0)}return e}async getUser(e){if(e)return await this._getUser(e);await this.initializePromise;let t;return t=this.lock==null?await this._getUser():await this._acquireLock(this.lockAcquireTimeout,async()=>await this._getUser()),t.data.user&&(this.suppressGetSessionWarning=!0),t}async _getUser(e){try{return e?await Y(this.fetch,`GET`,`${this.url}/user`,{headers:this.headers,jwt:e,xform:Z}):await this._useSession(async e=>{let{data:t,error:n}=e;if(n)throw n;return!t.session?.access_token&&!this.hasCustomAuthorizationHeader?{data:{user:null},error:new R}:await Y(this.fetch,`GET`,`${this.url}/user`,{headers:this.headers,jwt:t.session?.access_token??void 0,xform:Z})})}catch(e){if(F(e))return hr(e)&&await this._removeSession(),this._returnResult({data:{user:null},error:e});throw e}}async updateUser(e,t={}){return await this.initializePromise,this.lock==null?await this._updateUser(e,t):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._updateUser(e,t))}async _updateUser(e,t={}){let n=null;try{return await this._useSession(async r=>{let{data:i,error:a}=r;if(a)throw a;if(!i.session)throw new R;let o=i.session,s=null,c=null;this.flowType===`pkce`&&e.email!=null&&([s,c,n]=await this._getCodeChallengeAndMethod());let{data:l,error:u}=await Y(this.fetch,`PUT`,`${this.url}/user`,{headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t?.emailRedirectTo,n),body:Object.assign(Object.assign({},e),{code_challenge:s,code_challenge_method:c}),jwt:o.access_token,xform:Z});if(u)throw u;return o.user=l.user,await this._saveSession(o),await this._notifyAllSubscribers(`USER_UPDATED`,o),this._returnResult({data:{user:o.user},error:null})})}catch(e){if(await K(this.storage,this.storageKey,n),F(e))return this._returnResult({data:{user:null},error:e});throw e}}async setSession(e){return await this.initializePromise,this.lock==null?await this._setSession(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._setSession(e))}async _setSession(e){try{if(!e.access_token||!e.refresh_token)throw new R;let t=Date.now()/1e3,n=t,r=!0,i=null,{payload:a}=qr(e.access_token);if(a.exp&&(n=a.exp,r=n<=t),r){let{data:t,error:n}=await this._callRefreshToken(e.refresh_token);if(n)return this._returnResult({data:{user:null,session:null},error:n});if(!t)return{data:{user:null,session:null},error:null};i=t}else{let{data:r,error:a}=await this._getUser(e.access_token);if(a)return this._returnResult({data:{user:null,session:null},error:a});i={access_token:e.access_token,refresh_token:e.refresh_token,user:r.user,token_type:`bearer`,expires_in:n-t,expires_at:n},await this._saveSession(i),await this._notifyAllSubscribers(`SIGNED_IN`,i)}return this._returnResult({data:{user:i.user,session:i},error:null})}catch(e){if(F(e))return this._returnResult({data:{session:null,user:null},error:e});throw e}}async refreshSession(e){return await this.initializePromise,this.lock==null?await this._refreshSession(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._refreshSession(e))}async _refreshSession(e){try{return await this._useSession(async t=>{if(!e){let{data:n,error:r}=t;if(r)throw r;e=n.session??void 0}if(!e?.refresh_token)throw new R;let{data:n,error:r}=await this._callRefreshToken(e.refresh_token);return r?this._returnResult({data:{user:null,session:null},error:r}):n?this._returnResult({data:{user:n.user,session:n},error:null}):this._returnResult({data:{user:null,session:null},error:null})})}catch(e){if(F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async _getSessionFromURL(e,t){try{if(!V())throw new _r(`No browser detected.`);if(e.error||e.error_description||e.error_code)throw new _r(e.error_description||`Error in URL with unspecified error_description`,{error:e.error||`unspecified_error`,code:e.error_code||`unspecified_code`});switch(t){case`implicit`:if(this.flowType===`pkce`)throw new yr(`Not a valid PKCE flow url.`);break;case`pkce`:if(this.flowType===`implicit`)throw new _r(`Not a valid implicit grant flow url.`);break;default:}if(t===`pkce`){if(this._debug(`#_initialize()`,`begin`,`is PKCE flow`,!0),!e.code)throw new yr(`No code detected.`);let{data:t,error:n}=await this._exchangeCodeForSession(e.code,{flowId:e[N]});if(n)throw n;let r=new URL(window.location.href);return r.searchParams.delete(`code`),r.searchParams.delete(N),window.history.replaceState(window.history.state,``,r.toString()),{data:{session:t.session,redirectType:t.redirectType??null},error:null}}let{provider_token:n,provider_refresh_token:r,access_token:i,refresh_token:a,expires_in:o,expires_at:s,token_type:c}=e;if(!i||!o||!a||!c)throw new _r(`No session defined in URL`);let l=Math.round(Date.now()/1e3),u=parseInt(o),d=l+u;s&&(d=parseInt(s));let f=d-l;f*1e3<=M&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL expires in ${f}s, should have been closer to ${u}s`);let p=d-u;l-p>=120?console.warn(`@supabase/gotrue-js: Session as retrieved from URL was issued over 120s ago, URL could be stale`,p,d,l):l-p<0&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL was issued in the future? Check the device clock for skew`,p,d,l);let{data:m,error:h}=await this._getUser(i);if(h)throw h;let g={provider_token:n,provider_refresh_token:r,access_token:i,expires_in:u,expires_at:d,refresh_token:a,token_type:c,user:m.user};return window.location.hash=``,this._debug(`#_getSessionFromURL()`,`clearing window.location.hash`),this._returnResult({data:{session:g,redirectType:e.type},error:null})}catch(e){if(F(e))return this._returnResult({data:{session:null,redirectType:null},error:e});throw e}}_isImplicitGrantCallback(e){return typeof this.detectSessionInUrl==`function`?this.detectSessionInUrl(new URL(window.location.href),e):!!(e.access_token||e.error||e.error_description||e.error_code)}async _isPKCECallback(e){if(!e.code)return!1;let t=ti(e[N]);return t&&await W(this.storage,ri(this.storageKey,t))?!0:!!await W(this.storage,`${this.storageKey}-code-verifier`)}async signOut(e={scope:`global`}){return await this.initializePromise,this.lock==null?await this._signOut(e):await this._acquireLock(this.lockAcquireTimeout,async()=>await this._signOut(e))}async _signOut({scope:e=`global`}={}){return await this._useSession(async t=>{let n=async()=>{await this._removeSession()},{data:r,error:i}=t;if(i&&!hr(i))return e===`local`&&Cr(i)&&await n(),this._returnResult({error:i});let a=r.session?.access_token,o=null,s=e=>{if(o)throw o.thrown;return e};if(e===`local`)try{await n()}catch(e){o={thrown:e}}if(a){let{error:t}=await this.admin.signOut(a,e);if(t&&!(mr(t)&&(t.status===404||t.status===401||t.status===403)||hr(t)))return s(this._returnResult({error:t}))}return e===`global`&&await n(),s(this._returnResult({error:null}))})}onAuthStateChange(e){let t=Vr(),n={id:t,callback:e,unsubscribe:()=>{this._debug(`#unsubscribe()`,`state change callback with id removed`,t),this.stateChangeEmitters.delete(t)}};return this._debug(`#onAuthStateChange()`,`registered callback with id`,t),this.stateChangeEmitters.set(t,n),(async()=>{await this.initializePromise,this.lock==null?await this._emitInitialSession(t):await this._acquireLock(this.lockAcquireTimeout,async()=>{this._emitInitialSession(t)})})(),{data:{subscription:n}}}async _emitInitialSession(e){return await this._useSession(async t=>{try{let{data:{session:n},error:r}=t;if(r)throw r;await this.stateChangeEmitters.get(e)?.callback(`INITIAL_SESSION`,n),this._debug(`INITIAL_SESSION`,`callback id`,e,`session`,n)}catch(t){if(await this.stateChangeEmitters.get(e)?.callback(`INITIAL_SESSION`,null),this._debug(`INITIAL_SESSION`,`callback id`,e,`error`,t),Tr(t))return;hr(t)||Cr(t)||mr(t)&&(t.code===`refresh_token_not_found`||t.code===`refresh_token_already_used`||t.code===`session_expired`)?console.warn(t):console.error(t)}})}async resetPasswordForEmail(e,t={}){let n=null,r=null,i=null;this.flowType===`pkce`&&([n,r,i]=await this._getCodeChallengeAndMethod(!0));try{return await Y(this.fetch,`POST`,`${this.url}/recover`,{body:{email:e,code_challenge:n,code_challenge_method:r,gotrue_meta_security:{captcha_token:t.captchaToken}},headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t.redirectTo,i)})}catch(e){if(await K(this.storage,this.storageKey,i),F(e))return this._returnResult({data:null,error:e});throw e}}async getUserIdentities(){try{let{data:e,error:t}=await this.getUser();if(t)throw t;return this._returnResult({data:{identities:e.user.identities??[]},error:null})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async linkIdentity(e){return`token`in e?this.linkIdentityIdToken(e):this.linkIdentityOAuth(e)}async linkIdentityOAuth(e){let t=null;try{let{data:n,error:r}=await this._useSession(async n=>{let{data:r,error:i}=n;if(i)throw i;let{url:a,flowId:o}=await this._getUrlForProvider(`${this.url}/user/identities/authorize`,e.provider,{redirectTo:e.options?.redirectTo,scopes:e.options?.scopes,queryParams:e.options?.queryParams,skipBrowserRedirect:!0});return t=o,await Y(this.fetch,`GET`,a,{headers:this.headers,jwt:r.session?.access_token??void 0})});if(r)throw r;return V()&&!e.options?.skipBrowserRedirect&&window.location.assign(n?.url),this._returnResult({data:{provider:e.provider,url:n?.url,flowId:t},error:null})}catch(n){if(F(n))return this._returnResult({data:{provider:e.provider,url:null,flowId:t},error:n});throw n}}async linkIdentityIdToken(e){return await this._useSession(async t=>{try{let{error:n,data:{session:r}}=t;if(n)throw n;let{options:i,provider:a,token:o,access_token:s,nonce:c}=e,{data:l,error:u}=await Y(this.fetch,`POST`,`${this.url}/token?grant_type=id_token`,{headers:this.headers,jwt:r?.access_token??void 0,body:{provider:a,id_token:o,access_token:s,nonce:c,link_identity:!0,gotrue_meta_security:{captcha_token:i?.captchaToken}},xform:X});return u?this._returnResult({data:{user:null,session:null},error:u}):!l||!l.session||!l.user?this._returnResult({data:{user:null,session:null},error:new z}):(l.session&&(await this._saveSession(l.session),await this._notifyAllSubscribers(`USER_UPDATED`,l.session)),this._returnResult({data:l,error:u}))}catch(e){if(await K(this.storage,this.storageKey,null),F(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}})}async unlinkIdentity(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)throw r;return await Y(this.fetch,`DELETE`,`${this.url}/user/identities/${e.identity_id}`,{headers:this.headers,jwt:n.session?.access_token??void 0})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _refreshAccessToken(e){let t=`#_refreshAccessToken()`;this._debug(t,`begin`);try{let n=Date.now();return await Yr(async n=>(n>0&&await Jr(200*2**(n-1)),this._debug(t,`refreshing attempt`,n),await Y(this.fetch,`POST`,`${this.url}/token?grant_type=refresh_token`,{body:{refresh_token:e},headers:this.headers,xform:X})),(e,t)=>{let r=200*2**e;return t&&Cr(t)&&Date.now()+r-n<M})}catch(e){if(this._debug(t,`error`,e),F(e))return this._returnResult({data:{session:null,user:null},error:e});throw e}finally{this._debug(t,`end`)}}_isValidSession(e){return typeof e==`object`&&!!e&&`access_token`in e&&`refresh_token`in e&&`expires_at`in e}async _handleProviderSignIn(e,t){let{url:n,flowId:r}=await this._getUrlForProvider(`${this.url}/authorize`,e,{redirectTo:t.redirectTo,scopes:t.scopes,queryParams:t.queryParams});return this._debug(`#_handleProviderSignIn()`,`provider`,e,`options`,t,`url`,n),V()&&!t.skipBrowserRedirect&&window.location.assign(n),{data:{provider:e,url:n,flowId:r},error:null}}async _recoverAndRefresh(){let e=`#_recoverAndRefresh()`;this._debug(e,`begin`);try{let t=await W(this.storage,this.storageKey);if(t&&this.userStorage){let e=await W(this.userStorage,this.storageKey+`-user`);!this.storage.isServer&&Object.is(this.storage,this.userStorage)&&!e&&(e={user:t.user},await U(this.userStorage,this.storageKey+`-user`,e)),t.user=e?.user??_i()}else if(t&&!t.user&&!t.user){let e=await W(this.storage,this.storageKey+`-user`);e&&e?.user?(t.user=e.user,await G(this.storage,this.storageKey+`-user`),await U(this.storage,this.storageKey,t)):t.user=_i()}if(this._debug(e,`session from storage`,t),!this._isValidSession(t)){this._debug(e,`session is not valid`),t!==null&&await this._removeSession();return}let n=(t.expires_at??1/0)*1e3-Date.now()<cr;if(this._debug(e,`session has${n?``:` not`} expired with margin of ${cr}s`),n){if(this.autoRefreshToken&&t.refresh_token){let{error:n}=await this._callRefreshToken(t.refresh_token);n&&(Tr(n)?this._debug(e,`refresh discarded by commit guard`,n):this._debug(e,`refresh failed`,n))}}else if(t.user&&t.user.__isUserNotAvailableProxy===!0)try{let{data:n,error:r}=await this._getUser(t.access_token);!r&&n?.user?(t.user=n.user,await this._saveSession(t),await this._notifyAllSubscribers(`SIGNED_IN`,t)):this._debug(e,`could not get user data, skipping SIGNED_IN notification`)}catch(t){console.error(`Error getting user data:`,t),this._debug(e,`error getting user data, skipping SIGNED_IN notification`,t)}else await this._notifyAllSubscribers(`SIGNED_IN`,t)}catch(t){this._debug(e,`error`,t),Cr(t)?console.warn(t):console.error(t);return}finally{this._debug(e,`end`)}}async _callRefreshToken(e){var t,n;if(!e)throw new R;if(this.refreshingDeferred)return this.refreshingDeferred.promise;if(this.lastRefreshFailure&&this.lastRefreshFailure.refreshToken===e&&Date.now()<this.lastRefreshFailure.expiresAt)return this._debug(`#_callRefreshToken()`,`returning cached failure (cooldown active)`),this.lastRefreshFailure.result;let r=`#_callRefreshToken()`;this._debug(r,`begin`);try{this.refreshingDeferred=new Kr,this.refreshingDeferred.promise.then(void 0,()=>{});let t=await W(this.storage,this.storageKey),{data:n,error:i}=await this._refreshAccessToken(e);if(i)throw i;if(!n.session)throw new R;let a=await W(this.storage,this.storageKey);if(t!==null&&(a===null||a.refresh_token!==t.refresh_token)){this._debug(r,`commit guard: storage changed since refresh started, discarding rotated tokens`,{startedWith:`present`,nowHolds:a?`replaced`:`cleared`});let e={data:null,error:new wr};return this.refreshingDeferred.resolve(e),e}let o=this._sessionRemovalEpoch;if(await this._saveSession(n.session),this._sessionRemovalEpoch!==o){this._debug(r,`commit guard (post-save): _removeSession ran during _saveSession, undoing write`),await G(this.storage,this.storageKey),this.userStorage&&await G(this.userStorage,this.storageKey+`-user`);let e={data:null,error:new wr};return this.refreshingDeferred.resolve(e),e}await this._notifyAllSubscribers(`TOKEN_REFRESHED`,n.session);let s={data:n.session,error:null};return this.lastRefreshFailure=null,this.refreshingDeferred.resolve(s),s}catch(i){if(this._debug(r,`error`,i),F(i)){let n={data:null,error:i};if(!Cr(i)){let e=await W(this.storage,this.storageKey);e?.expires_at&&e.expires_at*1e3>Date.now()?this._debug(r,`proactive refresh failed, access token still valid — preserving session`):await this._removeSession()}return this.lastRefreshFailure={refreshToken:e,result:n,expiresAt:Date.now()+6e4},(t=this.refreshingDeferred)==null||t.resolve(n),n}throw(n=this.refreshingDeferred)==null||n.reject(i),i}finally{this.refreshingDeferred=null,this._debug(r,`end`)}}async _notifyAllSubscribers(e,t,n=!0){if(this._pendingInitNotifications!==null&&n){this._pendingInitNotifications.push({event:e,session:t,broadcast:n});return}let r=`#_notifyAllSubscribers(${e})`;this._debug(r,`begin`,t,`broadcast = ${n}`);try{this.broadcastChannel&&n&&this.broadcastChannel.postMessage({event:e,session:t});let r=[],i=Array.from(this.stateChangeEmitters.values()).map(async n=>{try{await n.callback(e,t)}catch(e){r.push(e)}});if(await Promise.all(i),r.length>0){for(let e=0;e<r.length;e+=1)console.error(r[e]);throw r[0]}}finally{this._debug(r,`end`)}}async _saveSession(e){this._debug(`#_saveSession()`,e),this.suppressGetSessionWarning=!0;let t=Object.assign({},e),n=t.user&&t.user.__isUserNotAvailableProxy===!0;if(this.userStorage){!n&&t.user&&await U(this.userStorage,this.storageKey+`-user`,{user:t.user});let e=Object.assign({},t);delete e.user;let r=yi(e);await U(this.storage,this.storageKey,r)}else{let e=yi(t);await U(this.storage,this.storageKey,e)}}async _removeSession(){this._sessionRemovalEpoch+=1,this._debug(`#_removeSession()`),this.lastRefreshFailure=null,this.suppressGetSessionWarning=!1,await G(this.storage,this.storageKey),await ci(this.storage,this.storageKey),await G(this.storage,this.storageKey+`-user`),this.userStorage&&await G(this.userStorage,this.storageKey+`-user`),await this._notifyAllSubscribers(`SIGNED_OUT`,null)}_removeVisibilityChangedCallback(){this._debug(`#_removeVisibilityChangedCallback()`);let e=this.visibilityChangedCallback;this.visibilityChangedCallback=null;try{e&&V()&&window!=null&&window.removeEventListener&&window.removeEventListener(`visibilitychange`,e)}catch(e){console.error(`removing visibilitychange callback failed`,e)}}async _startAutoRefresh(){await this._stopAutoRefresh(),this._debug(`#_startAutoRefresh()`);let e=setInterval(()=>this._autoRefreshTokenTick(),M);this.autoRefreshTicker=e,e&&typeof e==`object`&&typeof e.unref==`function`?e.unref():typeof Deno<`u`&&typeof Deno.unrefTimer==`function`&&Deno.unrefTimer(e);let t=setTimeout(async()=>{await this.initializePromise,await this._autoRefreshTokenTick()},0);this.autoRefreshTickTimeout=t,t&&typeof t==`object`&&typeof t.unref==`function`?t.unref():typeof Deno<`u`&&typeof Deno.unrefTimer==`function`&&Deno.unrefTimer(t)}async _stopAutoRefresh(){this._debug(`#_stopAutoRefresh()`);let e=this.autoRefreshTicker;this.autoRefreshTicker=null,e&&clearInterval(e);let t=this.autoRefreshTickTimeout;this.autoRefreshTickTimeout=null,t&&clearTimeout(t)}async startAutoRefresh(){this._removeVisibilityChangedCallback(),await this._startAutoRefresh()}async stopAutoRefresh(){this._removeVisibilityChangedCallback(),await this._stopAutoRefresh()}async dispose(){var e;this._removeVisibilityChangedCallback(),await this._stopAutoRefresh(),(e=this.broadcastChannel)==null||e.close(),this.broadcastChannel=null,this.stateChangeEmitters.clear()}async _autoRefreshTokenTick(){if(this._debug(`#_autoRefreshTokenTick()`,`begin`),this.lock!=null){try{await this._acquireLock(0,async()=>{try{let e=Date.now();try{return await this._useSession(async t=>{let{data:{session:n}}=t;if(!n||!n.refresh_token||!n.expires_at){this._debug(`#_autoRefreshTokenTick()`,`no session`);return}let r=Math.floor((n.expires_at*1e3-e)/M);this._debug(`#_autoRefreshTokenTick()`,`access token expires in ${r} ticks, a tick lasts ${M}ms, refresh threshold is 3 ticks`),r<=3&&await this._callRefreshToken(n.refresh_token)})}catch(e){console.error(`Auto refresh tick failed with error. This is likely a transient error.`,e)}}finally{this._debug(`#_autoRefreshTokenTick()`,`end`)}})}catch(e){if(e instanceof Mi)this._debug(`auto refresh token tick lock not available`);else throw e}return}if(this.refreshingDeferred!==null){this._debug(`#_autoRefreshTokenTick()`,`refresh already in flight, skipping`);return}try{let e=Date.now();try{await this._useSession(async t=>{let{data:{session:n}}=t;if(!n||!n.refresh_token||!n.expires_at){this._debug(`#_autoRefreshTokenTick()`,`no session`);return}let r=Math.floor((n.expires_at*1e3-e)/M);this._debug(`#_autoRefreshTokenTick()`,`access token expires in ${r} ticks, a tick lasts ${M}ms, refresh threshold is 3 ticks`),r<=3&&await this._callRefreshToken(n.refresh_token)})}catch(e){console.error(`Auto refresh tick failed with error. This is likely a transient error.`,e)}}finally{this._debug(`#_autoRefreshTokenTick()`,`end`)}}async _handleVisibilityChange(){if(this._debug(`#_handleVisibilityChange()`),!V()||!(window!=null&&window.addEventListener))return this.autoRefreshToken&&this.startAutoRefresh(),!1;try{this.visibilityChangedCallback=async()=>{try{await this._onVisibilityChanged(!1)}catch(e){this._debug(`#visibilityChangedCallback`,`error`,e)}},window==null||window.addEventListener(`visibilitychange`,this.visibilityChangedCallback),await this._onVisibilityChanged(!0)}catch(e){console.error(`_handleVisibilityChange`,e)}}async _onVisibilityChanged(e){let t=`#_onVisibilityChanged(${e})`;if(this._debug(t,`visibilityState`,document.visibilityState),document.visibilityState===`visible`){if(this.autoRefreshToken&&this._startAutoRefresh(),!e)if(await this.initializePromise,this.lock!=null)await this._acquireLock(this.lockAcquireTimeout,async()=>{if(document.visibilityState!==`visible`){this._debug(t,`acquired the lock to recover the session, but the browser visibilityState is no longer visible, aborting`);return}await this._recoverAndRefresh()});else{if(document.visibilityState!==`visible`){this._debug(t,`visibilityState is no longer visible, skipping recovery`);return}await this._recoverAndRefresh()}}else document.visibilityState===`hidden`&&this.autoRefreshToken&&this._stopAutoRefresh()}async _getUrlForProvider(e,t,n){let r=n?.redirectTo,i=null,a=null,o=null;this.flowType===`pkce`&&([i,a,o]=await this._getCodeChallengeAndMethod(),r=this._maybeAppendFlowIdToRedirect(r,o));let s=[`provider=${encodeURIComponent(t)}`];if(r&&s.push(`redirect_to=${encodeURIComponent(r)}`),n?.scopes&&s.push(`scopes=${encodeURIComponent(n.scopes)}`),i!=null&&a!=null){let e=new URLSearchParams({code_challenge:`${encodeURIComponent(i)}`,code_challenge_method:`${encodeURIComponent(a)}`});s.push(e.toString())}if(n?.queryParams){let e=new URLSearchParams(n.queryParams);s.push(e.toString())}return n?.skipBrowserRedirect&&s.push(`skip_http_redirect=${n.skipBrowserRedirect}`),{url:`${e}?${s.join(`&`)}`,flowId:o}}_maybeAppendFlowIdToRedirect(e,t){return!e||!t||!this.experimental.appendPkceFlowIdToRedirects?e??void 0:li(e,t)}async _getCodeChallengeAndMethod(e=!1){return ui(this.storage,this.storageKey,e,e=>this._debug(`#_getCodeChallengeAndMethod()`,`evicted oldest pending PKCE verifier slot`,e))}async _unenroll(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;return r?this._returnResult({data:null,error:r}):await Y(this.fetch,`DELETE`,`${this.url}/factors/${e.factorId}`,{headers:this.headers,jwt:n?.session?.access_token})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _enroll(e){try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=Object.assign({friendly_name:e.friendlyName,factor_type:e.factorType},e.factorType===`phone`?{phone:e.phone}:e.factorType===`totp`?{issuer:e.issuer}:{}),{data:a,error:o}=await Y(this.fetch,`POST`,`${this.url}/factors`,{body:i,headers:this.headers,jwt:n?.session?.access_token});return o?this._returnResult({data:null,error:o}):(e.factorType===`totp`&&a.type===`totp`&&a?.totp?.qr_code&&(a.totp.qr_code=`data:image/svg+xml;utf-8,${a.totp.qr_code}`),this._returnResult({data:a,error:null}))})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verify(e){let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=Object.assign({challenge_id:e.challengeId},`webauthn`in e?{webauthn:Object.assign(Object.assign({},e.webauthn),{credential_response:e.webauthn.type===`create`?Yi(e.webauthn.credential_response):Xi(e.webauthn.credential_response)})}:{code:e.code}),{data:a,error:o}=await Y(this.fetch,`POST`,`${this.url}/factors/${e.factorId}/verify`,{body:i,headers:this.headers,jwt:n?.session?.access_token});return o?this._returnResult({data:null,error:o}):(await this._saveSession(Object.assign({expires_at:Math.round(Date.now()/1e3)+a.expires_in},a)),await this._notifyAllSubscribers(`MFA_CHALLENGE_VERIFIED`,a),this._returnResult({data:a,error:o}))})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _challenge(e){let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let i=await Y(this.fetch,`POST`,`${this.url}/factors/${e.factorId}/challenge`,{body:e,headers:this.headers,jwt:n?.session?.access_token});if(i.error)return i;let{data:a}=i;if(a.type!==`webauthn`)return{data:a,error:null};switch(a.webauthn.type){case`create`:return{data:Object.assign(Object.assign({},a),{webauthn:Object.assign(Object.assign({},a.webauthn),{credential_options:Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:qi(a.webauthn.credential_options.publicKey)})})}),error:null};case`request`:return{data:Object.assign(Object.assign({},a),{webauthn:Object.assign(Object.assign({},a.webauthn),{credential_options:Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:Ji(a.webauthn.credential_options.publicKey)})})}),error:null}}})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _challengeAndVerify(e){let{data:t,error:n}=await this._challenge({factorId:e.factorId});return n?this._returnResult({data:null,error:n}):await this._verify({factorId:e.factorId,challengeId:t.id,code:e.code})}async _listFactors(){let{data:{user:e},error:t}=await this.getUser();if(t)return{data:null,error:t};let n={all:[],phone:[],totp:[],webauthn:[],recovery_code:[]};for(let t of e?.factors??[])n.all.push(t),t.status===`verified`&&t.factor_type in n&&Array.isArray(n[t.factor_type])&&n[t.factor_type].push(t);return{data:n,error:null}}async _getAuthenticatorAssuranceLevel(e){if(e)try{let{payload:t}=qr(e),n=null;t.aal&&(n=t.aal);let r=n,{data:{user:i},error:a}=await this.getUser(e);if(a)return this._returnResult({data:null,error:a});((i?.factors)?.filter(e=>e.status===`verified`)??[]).length>0&&(r=`aal2`);let o=t.amr||[];return{data:{currentLevel:n,nextLevel:r,currentAuthenticationMethods:o},error:null}}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}let{data:{session:t},error:n}=await this.getSession();if(n)return this._returnResult({data:null,error:n});if(!t)return{data:{currentLevel:null,nextLevel:null,currentAuthenticationMethods:[]},error:null};let{payload:r}=qr(t.access_token),i=null;r.aal&&(i=r.aal);let a=i;(t.user.factors?.filter(e=>e.status===`verified`)??[]).length>0&&(a=`aal2`);let o=r.amr||[];return{data:{currentLevel:i,nextLevel:a,currentAuthenticationMethods:o},error:null}}async _getRecoveryCodesStatus(){gi(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Y(this.fetch,`GET`,`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _generateRecoveryCodes(e){gi(this.experimental);try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let{data:i,error:a}=await Y(this.fetch,`POST`,`${this.url}/factors/recovery-codes`,{body:e?.friendlyName?{friendly_name:e.friendlyName}:void 0,headers:this.headers,jwt:n?.session?.access_token});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verifyRecoveryCode(e){gi(this.experimental);let t=async()=>{try{return await this._useSession(async t=>{let{data:n,error:r}=t;if(r)return this._returnResult({data:null,error:r});let{data:i,error:a}=await Y(this.fetch,`POST`,`${this.url}/factors/recovery-codes/verify`,{body:{code:e.code},headers:this.headers,jwt:n?.session?.access_token});if(a)return this._returnResult({data:null,error:a});let o=Object.assign({expires_at:Br(i.expires_in)},i);return await this._saveSession(o),await this._notifyAllSubscribers(`MFA_CHALLENGE_VERIFIED`,o),this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}};return this.lock==null?t():this._acquireLock(this.lockAcquireTimeout,t)}async _regenerateRecoveryCodes(){gi(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/factors/recovery-codes/regenerate`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _unenrollRecoveryCodes(){gi(this.experimental);try{return await this._useSession(async e=>{let{data:t,error:n}=e;if(n)return this._returnResult({data:null,error:n});let{data:r,error:i}=await Y(this.fetch,`DELETE`,`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:t?.session?.access_token});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _getAuthorizationDetails(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;return r?this._returnResult({data:null,error:r}):n?await Y(this.fetch,`GET`,`${this.url}/oauth/authorizations/${e}`,{headers:this.headers,jwt:n.access_token,xform:e=>({data:e,error:null})}):this._returnResult({data:null,error:new R})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _approveAuthorization(e,t){try{return await this._useSession(async n=>{let{data:{session:r},error:i}=n;if(i)return this._returnResult({data:null,error:i});if(!r)return this._returnResult({data:null,error:new R});let a=await Y(this.fetch,`POST`,`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:r.access_token,body:{action:`approve`},xform:e=>({data:e,error:null})});return a.data&&a.data.redirect_url&&V()&&!t?.skipBrowserRedirect&&window.location.assign(a.data.redirect_url),a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _denyAuthorization(e,t){try{return await this._useSession(async n=>{let{data:{session:r},error:i}=n;if(i)return this._returnResult({data:null,error:i});if(!r)return this._returnResult({data:null,error:new R});let a=await Y(this.fetch,`POST`,`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:r.access_token,body:{action:`deny`},xform:e=>({data:e,error:null})});return a.data&&a.data.redirect_url&&V()&&!t?.skipBrowserRedirect&&window.location.assign(a.data.redirect_url),a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _listOAuthGrants(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;return n?this._returnResult({data:null,error:n}):t?await Y(this.fetch,`GET`,`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:t.access_token,xform:e=>({data:e,error:null})}):this._returnResult({data:null,error:new R})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _revokeOAuthGrant(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;return r?this._returnResult({data:null,error:r}):n?(await Y(this.fetch,`DELETE`,`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:n.access_token,query:{client_id:e.clientId},noResolveJson:!0}),{data:{},error:null}):this._returnResult({data:null,error:new R})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async fetchJwk(e,t={keys:[]}){let n=t.keys.find(t=>t.kid===e);if(n)return n;let r=Date.now();if(n=this.jwks.keys.find(t=>t.kid===e),n&&this.jwks_cached_at+6e5>r)return n;let{data:i,error:a}=await Y(this.fetch,`GET`,`${this.url}/.well-known/jwks.json`,{headers:this.headers});if(a)throw a;return!i.keys||i.keys.length===0||(this.jwks=i,this.jwks_cached_at=r,n=i.keys.find(t=>t.kid===e),!n)?null:n}async getClaims(e,t={}){try{let n=e;if(!n){let{data:e,error:t}=await this.getSession();if(t||!e.session)return this._returnResult({data:null,error:t});n=e.session.access_token}let{header:r,payload:i,signature:a,raw:{header:o,payload:s}}=qr(n);if(!t?.allowExpired)try{pi(i.exp)}catch(e){throw new Or(e instanceof Error?e.message:`JWT validation failed`)}let c=!r.alg||r.alg.startsWith(`HS`)||!r.kid||!(`crypto`in globalThis&&`subtle`in globalThis.crypto)?null:await this.fetchJwk(r.kid,t?.keys?{keys:t.keys}:t?.jwks);if(!c){let{error:e}=await this.getUser(n);if(e)throw e;return{data:{claims:i,header:r,signature:a},error:null}}let l=mi(r.alg),u=await crypto.subtle.importKey(`jwk`,c,l,!0,[`verify`]);if(!await crypto.subtle.verify(l,u,a,zr(`${o}.${s}`)))throw new Or(`Invalid JWT signature`);return{data:{claims:i,header:r,signature:a},error:null}}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async signInWithPasskey(e){try{if(!Qi())return this._returnResult({data:null,error:new I(`Browser does not support WebAuthn`,null)});let{data:t,error:n}=await this._startPasskeyAuthentication({options:{captchaToken:e?.options?.captchaToken}});if(n||!t)return this._returnResult({data:null,error:n});let{data:r,error:i}=await ea({publicKey:Ji(t.options),signal:e?.options?.signal??Ki.createNewAbortSignal(),mediation:e?.options?.mediation});if(i||!r)return this._returnResult({data:null,error:i??new I(`WebAuthn ceremony failed`,null)});let a=Xi(r);return this._verifyPasskeyAuthentication({challengeId:t.challenge_id,credential:a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async registerPasskey(e){try{if(!Qi())return this._returnResult({data:null,error:new I(`Browser does not support WebAuthn`,null)});let{data:t,error:n}=await this._startPasskeyRegistration();if(n||!t)return this._returnResult({data:null,error:n});let{data:r,error:i}=await $i({publicKey:qi(t.options),signal:e?.options?.signal??Ki.createNewAbortSignal()});if(i||!r)return this._returnResult({data:null,error:i??new I(`WebAuthn ceremony failed`,null)});let a=Yi(r);return this._verifyPasskeyRegistration({challengeId:t.challenge_id,credential:a})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _startPasskeyRegistration(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)return this._returnResult({data:null,error:n});if(!t)return this._returnResult({data:null,error:new R});let{data:r,error:i}=await Y(this.fetch,`POST`,`${this.url}/passkeys/registration/options`,{headers:this.headers,jwt:t.access_token,body:{}});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verifyPasskeyRegistration(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new R});let{data:i,error:a}=await Y(this.fetch,`POST`,`${this.url}/passkeys/registration/verify`,{headers:this.headers,jwt:n.access_token,body:{challenge_id:e.challengeId,credential:e.credential}});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _startPasskeyAuthentication(e){try{let{data:t,error:n}=await Y(this.fetch,`POST`,`${this.url}/passkeys/authentication/options`,{headers:this.headers,body:{gotrue_meta_security:{captcha_token:e?.options?.captchaToken}}});return n?this._returnResult({data:null,error:n}):this._returnResult({data:t,error:null})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _verifyPasskeyAuthentication(e){try{let{data:t,error:n}=await Y(this.fetch,`POST`,`${this.url}/passkeys/authentication/verify`,{headers:this.headers,body:{challenge_id:e.challengeId,credential:e.credential},xform:X});return n?this._returnResult({data:null,error:n}):(t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers(`SIGNED_IN`,t.session)),this._returnResult({data:t,error:null}))}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _listPasskeys(){try{return await this._useSession(async e=>{let{data:{session:t},error:n}=e;if(n)return this._returnResult({data:null,error:n});if(!t)return this._returnResult({data:null,error:new R});let{data:r,error:i}=await Y(this.fetch,`GET`,`${this.url}/passkeys`,{headers:this.headers,jwt:t.access_token,xform:e=>({data:e,error:null})});return i?this._returnResult({data:null,error:i}):this._returnResult({data:r,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _updatePasskey(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new R});let{data:i,error:a}=await Y(this.fetch,`PATCH`,`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:n.access_token,body:{friendly_name:e.friendlyName}});return a?this._returnResult({data:null,error:a}):this._returnResult({data:i,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}async _deletePasskey(e){try{return await this._useSession(async t=>{let{data:{session:n},error:r}=t;if(r)return this._returnResult({data:null,error:r});if(!n)return this._returnResult({data:null,error:new R});let{error:i}=await Y(this.fetch,`DELETE`,`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:n.access_token,noResolveJson:!0});return i?this._returnResult({data:null,error:i}):this._returnResult({data:null,error:null})})}catch(e){if(F(e))return this._returnResult({data:null,error:e});throw e}}};ua.nextInstanceID={};var da=ua,fa=Ai,pa=da,ma=class extends pa{constructor(e){super(e)}},ha=class{constructor(e,t,n){this.supabaseUrl=e,this.supabaseKey=t;let r=or(e);if(!t)throw Error(`supabaseKey is required.`);Gn(t),$n(n),this.realtimeUrl=new URL(`realtime/v1`,r),this.realtimeUrl.protocol=this.realtimeUrl.protocol.replace(`http`,`ws`),this.authUrl=new URL(`auth/v1`,r),this.storageUrl=new URL(`storage/v1`,r),this.functionsUrl=new URL(`functions/v1`,r);let i=`sb-${r.hostname.split(`.`)[0]}-auth-token`,a={db:jn,realtime:Nn,auth:{...Mn,storageKey:i},global:An,tracePropagation:Pn},o=ar(n??{},a);this.settings=o,this.storageKey=o.auth.storageKey??``,this.headers=o.global.headers??{},o.accessToken?(this.accessToken=o.accessToken,this.auth=new Proxy({},{get:(e,t)=>{throw Error(`@supabase/supabase-js: Supabase Client is configured with the accessToken option, accessing supabase.auth.${String(t)} is not possible`)}})):this.auth=this._initSupabaseAuthClient(o.auth??{},this.headers,Vn(o.global.fetch)),this.fetch=Kn(t,e,this._getSessionToken.bind(this),o.global.fetch,o.tracePropagation),this.functionsFetch=Kn(t,e,this._getSessionToken.bind(this),o.global.fetch,o.tracePropagation,{omitApiKeyAsBearer:!0}),this.realtime=this._initRealtimeClient({headers:this.headers,accessToken:this._getAccessToken.bind(this),fetch:this.fetch,...o.realtime}),this.accessToken&&Promise.resolve(this.accessToken()).then(e=>this.realtime.setAuth(e)).catch(e=>console.warn(`Failed to set initial Realtime auth token:`,e)),this.rest=new he(new URL(`rest/v1`,r).href,{headers:this.headers,schema:o.db.schema,fetch:Vn(o.global.fetch),wrapFetch:n=>Kn(t,e,this._getSessionToken.bind(this),n,o.tracePropagation),timeout:o.db.timeout,urlLengthLimit:o.db.urlLengthLimit,retry:o.db.retry}),this.storage=new Cn(this.storageUrl.href,this.headers,this.fetch,n?.storage),o.accessToken||this._listenForAuthEvents()}get functions(){return new l(this.functionsUrl.href,{headers:this.headers,customFetch:this.functionsFetch})}from(e,t){return this.rest.from(e,t)}schema(e){return this.rest.schema(e)}getOpenApiSpec(){return this.rest.getOpenApiSpec()}rpc(e,t={},n={head:!1,get:!1,count:void 0}){return this.rest.rpc(e,t,n)}channel(e,t={config:{}}){return this.realtime.channel(e,t)}getChannels(){return this.realtime.getChannels()}removeChannel(e){return this.realtime.removeChannel(e)}removeAllChannels(){return this.realtime.removeAllChannels()}async _getSessionToken(){if(this.accessToken)return await this.accessToken();let{data:e}=await this.auth.getSession();return e.session?.access_token??null}async _getAccessToken(){return await this._getSessionToken()??this.supabaseKey}_initSupabaseAuthClient({autoRefreshToken:e,persistSession:t,detectSessionInUrl:n,storage:r,userStorage:i,storageKey:a,flowType:o,lock:s,debug:c,throwOnError:l,experimental:u,lockAcquireTimeout:d,skipAutoInitialize:f},p,m){let h={Authorization:`Bearer ${this.supabaseKey}`,apikey:`${this.supabaseKey}`};return new ma({url:this.authUrl.href,headers:{...h,...p},storageKey:a,autoRefreshToken:e,persistSession:t,detectSessionInUrl:n,storage:r,userStorage:i,flowType:o,lock:s,debug:c,throwOnError:l,experimental:u,fetch:m,lockAcquireTimeout:d,skipAutoInitialize:f,hasCustomAuthorizationHeader:Object.keys(this.headers).some(e=>e.toLowerCase()===`authorization`)})}_initRealtimeClient(e){return new St(this.realtimeUrl.href,{...e,params:{apikey:this.supabaseKey,...e?.params}})}_listenForAuthEvents(){return this.auth.onAuthStateChange((e,t)=>{this._handleTokenChanged(e,`CLIENT`,t?.access_token)})}_handleTokenChanged(e,t,n){(e===`TOKEN_REFRESHED`||e===`SIGNED_IN`||e===`INITIAL_SESSION`)&&this.changedAccessToken!==n?(this.changedAccessToken=n,this.realtime.setAuth(n)):e===`SIGNED_OUT`&&(this.realtime.setAuth(),t==`STORAGE`&&this.auth.signOut(),this.changedAccessToken=void 0)}};let ga=(e,t,n)=>new ha(e,t,n);function _a(){if(typeof window<`u`||globalThis.Deno!==void 0)return!1;let e=globalThis.process;if(!e)return!1;let t=e.version;if(t==null)return!1;let n=t.match(/^v(\d+)\./);return n?parseInt(n[1],10)<=20:!1}return _a()&&console.warn(`⚠️  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715`),e.AuthAdminApi=fa,e.AuthApiError=pr,e.AuthClient=pa,e.AuthError=P,e.AuthImplicitGrantRedirectError=_r,e.AuthInvalidCredentialsError=gr,e.AuthInvalidJwtError=Or,e.AuthInvalidTokenResponseError=z,e.AuthPKCECodeVerifierMissingError=br,e.AuthPKCEGrantCodeExchangeError=yr,e.AuthRefreshDiscardedError=wr,e.AuthRetryableFetchError=Sr,e.AuthSessionMissingError=R,e.AuthUnknownError=I,e.AuthWeakPasswordError=Er,e.CustomAuthError=L,Object.defineProperty(e,`FunctionRegion`,{enumerable:!0,get:function(){return c}}),e.FunctionsError=i,e.FunctionsFetchError=a,e.FunctionsHttpError=s,e.FunctionsRelayError=o,e.GoTrueAdminApi=Ai,e.GoTrueClient=da,e.NavigatorLockAcquireTimeoutError=Ni,e.PostgrestError=u,e.REALTIME_CHANNEL_STATES=ht,Object.defineProperty(e,`REALTIME_LISTEN_TYPES`,{enumerable:!0,get:function(){return E}}),Object.defineProperty(e,`REALTIME_POSTGRES_CHANGES_LISTEN_EVENT`,{enumerable:!0,get:function(){return mt}}),Object.defineProperty(e,`REALTIME_PRESENCE_LISTEN_EVENTS`,{enumerable:!0,get:function(){return tt}}),Object.defineProperty(e,`REALTIME_SUBSCRIBE_STATES`,{enumerable:!0,get:function(){return D}}),e.RealtimeChannel=gt,e.RealtimeClient=St,e.RealtimePostgresFilterBuilder=ft,e.RealtimePresence=nt,e.SIGN_OUT_SCOPES=ki,e.StorageApiError=zt,e.SupabaseClient=ha,e.WebSocketFactory=ge,e.createClient=ga,e.isAuthApiError=mr,e.isAuthError=F,e.isAuthImplicitGrantRedirectError=vr,e.isAuthPKCECodeVerifierMissingError=xr,e.isAuthRefreshDiscardedError=Tr,e.isAuthRetryableFetchError=Cr,e.isAuthSessionMissingError=hr,e.isAuthWeakPasswordError=Dr,e.lockInternals=Q,e.navigatorLock=Fi,e.postgresChangesFilter=pt,e.processLock=Li,e})({});
 </script>
 <script>
-window.TIDE_SETUP_SQL = "-- ============================================================\n--  潮汐工作台 · Supabase 数据库设置\n--  用法：Supabase 后台 → SQL Editor → New query → 整段粘贴 → Run\n--  可以重复运行，不会删除已有数据。\n-- ============================================================\n\n-- 1. 个人设置（每个账号一行）\ncreate table if not exists public.settings (\n  user_id        uuid primary key default auth.uid() references auth.users (id) on delete cascade,\n  workbench_name text not null default '潮汐工作台',\n  theme          text not null default 'deep',\n  sidebar        text not null default 'navy',\n  buddy          text not null default 'crab',\n  motion         boolean not null default true,\n  updated_at     timestamptz not null default now()\n);\n\n-- 2. 每周提醒（设置一次，每周循环）\ncreate table if not exists public.reminders (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  title       text not null check (char_length(title) between 1 and 200),\n  weekday     smallint not null check (weekday between 1 and 7),   -- 1=周一 … 7=周日\n  remind_time time,\n  active      boolean not null default true,\n  created_at  timestamptz not null default now()\n);\n\n-- 3. 每周提醒的完成记录（每条提醒每周最多一行）\ncreate table if not exists public.reminder_done (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  reminder_id uuid not null references public.reminders (id) on delete cascade,\n  week_start  date not null,                                        -- 那一周的周一\n  done_at     timestamptz not null default now(),\n  unique (reminder_id, week_start)\n);\n\n-- 4. 行程（某一天的具体事项）\ncreate table if not exists public.schedule_items (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  day         date not null,\n  start_time  time,\n  title       text not null check (char_length(title) between 1 and 200),\n  done        boolean not null default false,\n  created_at  timestamptz not null default now()\n);\n\n-- 5. 打卡项\ncreate table if not exists public.habits (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  name        text not null check (char_length(name) between 1 and 60),\n  created_at  timestamptz not null default now()\n);\n\n-- 6. 打卡记录（每个打卡项每天最多一行）\ncreate table if not exists public.checkins (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  habit_id    uuid not null references public.habits (id) on delete cascade,\n  day         date not null,\n  created_at  timestamptz not null default now(),\n  unique (habit_id, day)\n);\n\ncreate index if not exists reminders_user_idx          on public.reminders (user_id);\ncreate index if not exists reminder_done_user_week_idx on public.reminder_done (user_id, week_start);\ncreate index if not exists schedule_items_user_day_idx on public.schedule_items (user_id, day);\ncreate index if not exists habits_user_idx             on public.habits (user_id);\ncreate index if not exists checkins_user_day_idx       on public.checkins (user_id, day);\n\n-- 行级安全：每个人只能读写自己的数据\nalter table public.settings       enable row level security;\nalter table public.reminders      enable row level security;\nalter table public.reminder_done  enable row level security;\nalter table public.schedule_items enable row level security;\nalter table public.habits         enable row level security;\nalter table public.checkins       enable row level security;\n\ndrop policy if exists \"own rows\" on public.settings;\ncreate policy \"own rows\" on public.settings\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.reminders;\ncreate policy \"own rows\" on public.reminders\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.reminder_done;\ncreate policy \"own rows\" on public.reminder_done\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.schedule_items;\ncreate policy \"own rows\" on public.schedule_items\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.habits;\ncreate policy \"own rows\" on public.habits\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.checkins;\ncreate policy \"own rows\" on public.checkins\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\n-- 让登录后的网页可以访问这些表（新版 Supabase 需要显式授权），未登录访问一律拒绝\ngrant usage on schema public to authenticated;\ngrant select, insert, update, delete on table\n  public.settings, public.reminders, public.reminder_done,\n  public.schedule_items, public.habits, public.checkins\n  to authenticated;\nrevoke all on table\n  public.settings, public.reminders, public.reminder_done,\n  public.schedule_items, public.habits, public.checkins\n  from anon;\n\n-- 打开实时同步：手机上改了，电脑上马上更新\ndo $$\ndeclare t text;\nbegin\n  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then\n    foreach t in array array['settings', 'reminders', 'reminder_done', 'schedule_items', 'habits', 'checkins'] loop\n      if not exists (\n        select 1 from pg_publication_tables\n        where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t\n      ) then\n        execute format('alter publication supabase_realtime add table public.%I', t);\n      end if;\n    end loop;\n  end if;\nend $$;\n";
+window.TIDE_SETUP_SQL = "-- ============================================================\n--  潮汐工作台 · Supabase 数据库设置\n--  用法：Supabase 后台 → SQL Editor → New query → 整段粘贴 → Run\n--  可以重复运行，不会删除已有数据。从旧版升级时，把这份整段再运行一次就行。\n-- ============================================================\n\n-- 1. 个人设置（每个账号一行）\ncreate table if not exists public.settings (\n  user_id        uuid primary key default auth.uid() references auth.users (id) on delete cascade,\n  workbench_name text not null default '潮汐工作台',\n  theme          text not null default 'deep',\n  sidebar        text not null default 'navy',\n  buddy          text not null default 'crab',\n  motion         boolean not null default true,\n  updated_at     timestamptz not null default now()\n);\n\n-- 2. 每周提醒（设置一次，每周循环）\ncreate table if not exists public.reminders (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  title       text not null check (char_length(title) between 1 and 200),\n  weekday     smallint not null check (weekday between 1 and 7),   -- 1=周一 … 7=周日\n  remind_time time,\n  active      boolean not null default true,\n  created_at  timestamptz not null default now()\n);\n\n-- 3. 每周提醒的完成记录（每条提醒每周最多一行）\ncreate table if not exists public.reminder_done (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  reminder_id uuid not null references public.reminders (id) on delete cascade,\n  week_start  date not null,                                        -- 那一周的周一\n  done_at     timestamptz not null default now(),\n  unique (reminder_id, week_start)\n);\n\n-- 4. 要做的事（沿用旧版「行程」这张表：没做完的会一直留在清单里）\ncreate table if not exists public.schedule_items (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  day         date not null,                                        -- 记下这件事的那天\n  start_time  time,                                                 -- 旧版留下的，新版不再使用\n  title       text not null check (char_length(title) between 1 and 200),\n  done        boolean not null default false,\n  created_at  timestamptz not null default now()\n);\n-- 新版加的两列：重要程度（1 = !  不急，2 = !! 中等，3 = !!! 最优先）和完成时间\nalter table public.schedule_items add column if not exists priority smallint not null default 1 check (priority between 1 and 3);\nalter table public.schedule_items add column if not exists done_at timestamptz;\n\n-- 5. 打卡项\ncreate table if not exists public.habits (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  name        text not null check (char_length(name) between 1 and 60),\n  created_at  timestamptz not null default now()\n);\n\n-- 6. 打卡记录（每个打卡项每天最多一行）\ncreate table if not exists public.checkins (\n  id          uuid primary key default gen_random_uuid(),\n  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  habit_id    uuid not null references public.habits (id) on delete cascade,\n  day         date not null,\n  created_at  timestamptz not null default now(),\n  unique (habit_id, day)\n);\n\ncreate index if not exists reminders_user_idx          on public.reminders (user_id);\ncreate index if not exists reminder_done_user_week_idx on public.reminder_done (user_id, week_start);\ncreate index if not exists schedule_items_user_day_idx on public.schedule_items (user_id, day);\ncreate index if not exists schedule_items_user_done_idx on public.schedule_items (user_id, done);\ncreate index if not exists habits_user_idx             on public.habits (user_id);\ncreate index if not exists checkins_user_day_idx       on public.checkins (user_id, day);\n\n-- 行级安全：每个人只能读写自己的数据\nalter table public.settings       enable row level security;\nalter table public.reminders      enable row level security;\nalter table public.reminder_done  enable row level security;\nalter table public.schedule_items enable row level security;\nalter table public.habits         enable row level security;\nalter table public.checkins       enable row level security;\n\ndrop policy if exists \"own rows\" on public.settings;\ncreate policy \"own rows\" on public.settings\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.reminders;\ncreate policy \"own rows\" on public.reminders\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.reminder_done;\ncreate policy \"own rows\" on public.reminder_done\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.schedule_items;\ncreate policy \"own rows\" on public.schedule_items\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.habits;\ncreate policy \"own rows\" on public.habits\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists \"own rows\" on public.checkins;\ncreate policy \"own rows\" on public.checkins\n  for all to authenticated\n  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\n-- 让登录后的网页可以访问这些表（新版 Supabase 需要显式授权），未登录访问一律拒绝\ngrant usage on schema public to authenticated;\ngrant select, insert, update, delete on table\n  public.settings, public.reminders, public.reminder_done,\n  public.schedule_items, public.habits, public.checkins\n  to authenticated;\nrevoke all on table\n  public.settings, public.reminders, public.reminder_done,\n  public.schedule_items, public.habits, public.checkins\n  from anon;\n\n-- 打开实时同步：手机上改了，电脑上马上更新\ndo $$\ndeclare t text;\nbegin\n  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then\n    foreach t in array array['settings', 'reminders', 'reminder_done', 'schedule_items', 'habits', 'checkins'] loop\n      if not exists (\n        select 1 from pg_publication_tables\n        where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t\n      ) then\n        execute format('alter publication supabase_realtime add table public.%I', t);\n      end if;\n    end loop;\n  end if;\nend $$;\n";
 </script>
 <script>
 (function () {
 'use strict';
 
 /* ============================== constants ============================== */
-var APP_VERSION = '1.0';
+var APP_VERSION = '1.1';
 var TABLES = ['settings', 'reminders', 'reminder_done', 'schedule_items', 'habits', 'checkins'];
 var WD = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 var WD1 = ['一', '二', '三', '四', '五', '六', '日'];
 var ICS_DAYS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
 var HISTORY_WEEKS = 12;
 var CHECKIN_DAYS = 120;
-var LS = { config: 'tide.config', settings: 'tide.settings', notify: 'tide.notify', planHide: 'tide.planHide', welcome: 'tide.welcomeHide', notified: 'tide.notified.' };
+var LS = { config: 'tide.config', settings: 'tide.settings', notify: 'tide.notify', welcome: 'tide.welcomeHide', notified: 'tide.notified.' };
+var PRI = { 1: '不急', 2: '中等', 3: '最优先' };
 var DEFAULT_SETTINGS = { workbench_name: '潮汐工作台', theme: 'deep', sidebar: 'navy', buddy: 'crab', motion: true };
 var THEMES = { surface: ['阳光海面', '明亮清爽，最接近原图'], deep: ['海底世界', '气泡、海草和小鱼'], night: ['月夜海洋', '安静深沉，适合晚上'] };
 var BUDDIES = { crab: ['钳钳', '小螃蟹'], octopus: ['墨墨', '小章鱼'], turtle: ['慢慢', '小海龟'] };
 var VIEWS = {
-  home: ['本周总览', '总览', 'star', '本周'],
-  week: ['本周行程', '行程', 'calendar', '本周'],
-  remind: ['每周提醒', '提醒', 'bottle', '本周'],
+  home: ['今天', '今天', 'star', '日常'],
+  remind: ['每周提醒', '提醒', 'bottle', '日常'],
   habit: ['每日打卡', '打卡', 'shell', '习惯'],
   history: ['历史宝箱', '宝箱', 'chest', '记录'],
   settings: ['设置', '设置', 'gear', '工作台']
@@ -443,6 +453,7 @@ function errText(e) {
   if (/rate limit|only request this after/i.test(m)) return '操作太频繁了，等一会儿再试。';
   if (/invalid format|valid email/i.test(m)) return '邮箱格式不对。';
   if (/Failed to fetch|NetworkError|Load failed|network|fetch/i.test(m)) return '连不上 Supabase：检查网络，或确认 Project URL 填对了。';
+  if (code === '42703' || code === 'PGRST204' || /column .* does not exist|Could not find the '.+' column/i.test(m)) return '数据库要更新一下：请在 Supabase 的 SQL Editor 里，把新版数据库设置 SQL 整段再运行一次。';
   if (code === 'PGRST205' || code === '42P01' || /Could not find the table|does not exist/i.test(m)) return '找不到数据表：请先在 Supabase 的 SQL Editor 运行数据库设置 SQL。';
   if (code === '42501' || /permission denied|row-level security/i.test(m)) return '没有权限读写数据：请在 Supabase 重新运行一遍数据库设置 SQL。';
   if (/JWT|jwt expired|token/i.test(m)) return '登录过期了，请重新登录。';
@@ -455,10 +466,10 @@ var S = {
   cfg: null, sb: null, user: null,
   settings: Object.assign({}, DEFAULT_SETTINGS, readCachedSettings()),
   reminders: [], done: [], items: [], habits: [], checkins: [],
-  loaded: false, loadError: null, view: 'home', weekOffset: 0, histOpen: { 0: true },
+  loaded: false, loadError: null, view: 'home', histOpen: { 0: true }, newPri: 1, doneOpen: false,
   pending: 0, seq: 0, sync: 'idle', realtime: 'off', channel: null,
   timers: [], refreshTimer: null, refreshing: false, refreshAgain: false,
-  dirty: false, lastDay: dkey(today()), itemsRange: null, buddyTimer: null, signup: false
+  dirty: false, lastDay: dkey(today()), buddyTimer: null, signup: false
 };
 function readCachedSettings() { try { return JSON.parse(lsGet(LS.settings) || '{}') || {}; } catch (e) { return {}; } }
 
@@ -542,20 +553,22 @@ function fetchAll(make) {
   return page(0);
 }
 function loadAll() {
-  var sb = S.sb, t = today(), cws = weekStart(t);
-  var from = addDays(cws, -7 * HISTORY_WEEKS), to = addDays(cws, 7 * HISTORY_WEEKS + 6);
-  if (S.itemsRange) { if (S.itemsRange.from < from) from = S.itemsRange.from; if (S.itemsRange.to > to) to = S.itemsRange.to; }
-  S.itemsRange = { from: from, to: to };
-  var ck = addDays(t, -CHECKIN_DAYS);
+  var sb = S.sb, t = today();
+  var from = addDays(weekStart(t), -7 * HISTORY_WEEKS), ck = addDays(t, -CHECKIN_DAYS);
   return Promise.all([
     fetchAll(function () { return sb.from('settings').select('*').order('user_id'); }),
     fetchAll(function () { return sb.from('reminders').select('*').order('created_at').order('id'); }),
     fetchAll(function () { return sb.from('reminder_done').select('*').gte('week_start', dkey(from)).order('week_start').order('id'); }),
-    fetchAll(function () { return sb.from('schedule_items').select('*').gte('day', dkey(from)).lte('day', dkey(to)).order('day').order('id'); }),
+    // every unfinished task, however old, plus what was finished in the weeks the history shows
+    fetchAll(function () { return sb.from('schedule_items').select('*').eq('done', false).order('created_at').order('id'); }),
+    fetchAll(function () { return sb.from('schedule_items').select('*').eq('done', true).gte('done_at', from.toISOString()).order('done_at').order('id'); }),
+    fetchAll(function () { return sb.from('schedule_items').select('*').eq('done', true).is('done_at', null).gte('day', dkey(from)).order('day').order('id'); }),
     fetchAll(function () { return sb.from('habits').select('*').order('created_at').order('id'); }),
     fetchAll(function () { return sb.from('checkins').select('*').gte('day', dkey(ck)).order('day').order('id'); })
   ]).then(function (r) {
-    return { settings: r[0], reminders: r[1], done: r[2], items: r[3], habits: r[4], checkins: r[5] };
+    var seen = {}, items = [];
+    r[3].concat(r[4], r[5]).forEach(function (i) { if (!seen[i.id]) { seen[i.id] = 1; items.push(i); } });
+    return { settings: r[0], reminders: r[1], done: r[2], items: items, habits: r[6], checkins: r[7] };
   });
 }
 function applyData(d) {
@@ -649,14 +662,23 @@ function remStatus(r, ws) {
   if (occ.getTime() === t.getTime()) return 'today';
   return occ < t ? 'late' : 'soon';
 }
-function itemsOn(k) { return S.items.filter(function (i) { return i.day === k; }).sort(byTime); }
-function itemsInWeek(ws) { var a = dkey(ws), b = dkey(addDays(ws, 6)); return S.items.filter(function (i) { return i.day >= a && i.day <= b; }); }
+function pri(it) { var p = +it.priority; return p >= 1 && p <= 3 ? p : 1; }
+function bang(p) { return '!!!'.slice(0, p); }
+function doneDay(it) { return it.done_at ? dkey(new Date(it.done_at)) : it.day; }
+function ageDays(it) { return Math.round((today() - dparse(it.day)) / 864e5) + 1; }
+function openTasks() {
+  return S.items.filter(function (i) { return !i.done; }).sort(function (a, b) {
+    return pri(b) - pri(a) || (a.day < b.day ? -1 : a.day > b.day ? 1 : 0) || (String(a.created_at) < String(b.created_at) ? -1 : 1);
+  });
+}
+function tasksDoneBetween(a, b) {
+  return S.items.filter(function (i) { if (!i.done) return false; var d = doneDay(i); return d >= a && d <= b; })
+    .sort(function (x, y) { return String(x.done_at || x.day) < String(y.done_at || y.day) ? -1 : 1; });
+}
 function weekStats(ws) {
   var rem = S.reminders.filter(function (r) { var st = remStatus(r, ws); return (r.active && st !== 'next') || st === 'done'; });
   var remDone = rem.filter(function (r) { return !!doneRow(r.id, dkey(ws)); }).length;
-  var its = itemsInWeek(ws), itDone = its.filter(function (i) { return i.done; }).length;
-  var total = rem.length + its.length, done = remDone + itDone;
-  return { rem: rem, remTotal: rem.length, remDone: remDone, itTotal: its.length, itDone: itDone, total: total, done: done, pct: total ? Math.round(done * 100 / total) : 0 };
+  return { rem: rem, remTotal: rem.length, remDone: remDone, tasks: tasksDoneBetween(dkey(ws), dkey(addDays(ws, 6))) };
 }
 function checked(hid, k) { for (var i = 0; i < S.checkins.length; i++) if (S.checkins[i].habit_id === hid && S.checkins[i].day === k) return S.checkins[i]; return null; }
 function streak(hid) {
@@ -666,10 +688,9 @@ function streak(hid) {
   return n;
 }
 function countChecks(hid, fromDay, toDay) { var a = dkey(fromDay), b = dkey(toDay); return S.checkins.filter(function (c) { return c.habit_id === hid && c.day >= a && c.day <= b; }).length; }
-function todayList() {
-  var t = today(), twd = wdOf(t), ws = weekStart(t);
-  var rems = activeReminders().filter(function (r) { var st = remStatus(r, ws); return r.weekday === twd && st !== 'next'; });
-  return { rems: rems, items: itemsOn(dkey(t)) };
+function dueReminders() {
+  var t = today(), ws = weekStart(t), twd = wdOf(t);
+  return activeReminders().filter(function (r) { var st = remStatus(r, ws); return st === 'late' || st === 'today' || (st === 'done' && r.weekday === twd); });
 }
 function overdue() { var ws = weekStart(today()); return activeReminders().filter(function (r) { return remStatus(r, ws) === 'late'; }); }
 
@@ -687,13 +708,15 @@ function renderShell() {
   var bk = BUDDIES[S.settings.buddy];
   $('#side').innerHTML =
     '<div class="brand">' + icon('wave', 3) + '<span class="brand-name">' + esc(S.settings.workbench_name || DEFAULT_SETTINGS.workbench_name) + '</span></div>' +
-    '<div class="sec">本周</div>' + navBtn('home') + navBtn('week') + navBtn('remind') +
+    '<div class="sec">日常</div>' + navBtn('home') + navBtn('remind') +
     '<div class="sec">习惯</div>' + navBtn('habit') +
     '<div class="sec">记录</div>' + navBtn('history') +
     '<div class="side-foot"><button class="nav" data-act="swap-buddy" title="切换小伙伴"><span class="ico">' + (bk ? px(S.settings.buddy, 2) : icon('shell', 2)) + '</span><span class="l-long">切换小伙伴</span><span class="l-short">伙伴</span></button>' + navBtn('settings') + '</div>';
-  var v = VIEWS[S.view];
+  if (!VIEWS[S.view]) S.view = 'home';
+  var v = VIEWS[S.view], t = today();
+  var crumb = S.view === 'home' ? mdCn(t) + ' ' + WD[wdOf(t) - 1] : v[3] + ' / ' + v[0];
   $('#topbar').innerHTML =
-    '<span class="ico">' + icon(v[2], 4) + '</span><div><h1>' + v[0] + '</h1><div class="crumb">' + v[3] + ' / ' + v[0] + '</div></div>' +
+    '<span class="ico">' + icon(v[2], 4) + '</span><div><h1>' + v[0] + '</h1><div class="crumb' + (S.view === 'home' ? ' keep' : '') + '">' + crumb + '</div></div>' +
     '<div class="top-r"><button class="sync" id="sync" data-act="sync" title=""><span class="l-long"></span><span class="l-short"></span></button></div>';
   updateSyncPill();
 }
@@ -750,73 +773,45 @@ function remRow(r, ws, opts) {
     (opts.noTag ? '' : st === 'paused' ? '<span class="tag soon">已暂停</span>' : remTag(st, r)) + '</span></div>' +
     (opts.manage ? '<button class="ed" data-act="edit-rem" data-id="' + esc(r.id) + '" aria-label="修改">✎</button><button class="x" data-act="del-rem" data-id="' + esc(r.id) + '" aria-label="删除">×</button>' : '') + '</div>';
 }
-function itemRow(it, opts) {
-  opts = opts || {};
-  return '<div class="row' + (it.done ? ' done' : '') + '">' +
-    chk(it.done, 'toggle-item', 'data-id="' + esc(it.id) + '"', '完成「' + it.title + '」') +
-    '<div class="rm">' + (it.start_time ? '<span class="tm">' + hm(it.start_time) + '</span>' : '') +
-    '<span class="t click" data-act="edit-item" data-id="' + esc(it.id) + '" title="点击修改">' + esc(it.title) + '</span></div>' +
-    (opts.noDel ? '' : '<button class="x" data-act="del-item" data-id="' + esc(it.id) + '" aria-label="删除">×</button>') + '</div>';
+function taskRow(it) {
+  var p = pri(it), age = it.done ? 0 : ageDays(it);
+  return '<div class="row task p' + p + (it.done ? ' done' : '') + '">' +
+    chk(it.done, 'toggle-task', 'data-id="' + esc(it.id) + '"', (it.done ? '取消完成「' : '完成「') + it.title + '」') +
+    '<button class="pri" data-act="cycle-pri" data-id="' + esc(it.id) + '" title="点一下改重要程度" aria-label="重要程度：' + PRI[p] + '，点一下修改">' + bang(p) + '</button>' +
+    '<div class="rm"><span class="t click" data-act="edit-task" data-id="' + esc(it.id) + '" title="点击修改">' + esc(it.title) + '</span>' +
+    (age >= 2 ? '<span class="meta"><span class="age">第 ' + age + ' 天</span></span>' : '') + '</div>' +
+    '<button class="x" data-act="del-task" data-id="' + esc(it.id) + '" aria-label="删除「' + esc(it.title) + '」">×</button></div>';
+}
+function pickRow(cur, act) {
+  return '<span class="pick" role="radiogroup" aria-label="重要程度">' + [1, 2, 3].map(function (p) {
+    return '<button class="pk' + (cur === p ? ' on' : '') + '" data-act="' + act + '" data-p="' + p + '" role="radio" aria-checked="' + (cur === p) + '" title="' + PRI[p] + '" aria-label="' + PRI[p] + '">' + bang(p) + '</button>';
+  }).join('') + '</span>';
 }
 
 var RENDER = {};
 RENDER.home = function () {
-  var t = today(), ws = weekStart(t), twd = wdOf(t), st = weekStats(ws), tl = todayList(), h = '';
-  var weekItems = itemsInWeek(ws).length;
+  var t = today(), ws = weekStart(t), tk = dkey(t), h = '<div class="home">';
   var fresh = !S.reminders.length && !S.habits.length && !S.items.length;
   if (fresh && lsGet(LS.welcome) !== '1') {
-    h += '<div class="banner"><span class="ico">' + px('crab', 4) + '</span><div class="txt">欢迎来到' + esc(S.settings.workbench_name) + '！要不要先放几条示例：提醒「每周一 填写本周行程」「每周五 下数据」，打卡「背单词」「运动」？之后随时能改。</div><button class="btn primary" data-act="seed">放入示例</button><button class="btn" data-act="dismiss-welcome">我自己来</button></div>';
-  } else if (!weekItems && lsGet(LS.planHide) !== dkey(ws)) {
-    h += '<div class="banner"><span class="ico">' + px('calendar', 3) + '</span><div class="txt">' + (twd === 1 ? '新的一周开始啦！先花两分钟，把这周的行程填一填吧。' : '这周的行程还空着，要不要规划一下？') + '</div><button class="btn primary" data-act="go" data-view="week">去填行程</button><button class="btn ghost" data-act="plan-hide">这周不提醒</button></div>';
+    h += '<div class="banner"><span class="ico">' + px('crab', 4) + '</span><div class="txt">欢迎来到' + esc(S.settings.workbench_name) + '！要不要先放几条示例：每周提醒「每周一 想想这周要做的事」「每周五 下数据」，打卡「背单词」「运动」？之后随时能改。</div><button class="btn primary" data-act="seed">放入示例</button><button class="btn" data-act="dismiss-welcome">我自己来</button></div>';
   }
-  var od = overdue();
-  h += '<div class="grid2"><div>';
-  // today
-  h += '<section class="card"><div class="card-h">' + px('star', 3) + '<h2>今天要做</h2><span class="sub">' + mdCn(t) + ' ' + WD[twd - 1] + '</span></div>';
-  if (!tl.rems.length && !tl.items.length) h += '<div class="empty">今天还没有安排，可以在下面加一项，或者去海边走走。</div>';
-  tl.rems.forEach(function (r) { h += remRow(r, ws, { noTag: false }); });
-  tl.items.forEach(function (it) { h += itemRow(it); });
-  h += '<div class="form" style="margin-top:12px"><input class="inp grow" id="q-today" placeholder="给今天加一项，比如：交周报" maxlength="200" data-enter="q-today-add"><input class="inp time" id="q-today-time" type="time" aria-label="时间（可不填）"><button class="btn green" id="q-today-add" data-act="add-item" data-day="' + dkey(t) + '" data-input="q-today" data-time="q-today-time">+ 添加</button></div></section>';
-  // bottle
-  var ar = activeReminders();
-  h += '<section class="card"><div class="card-h">' + px('bottle', 3) + '<h2>本周漂流瓶</h2><span class="sub">每周提醒</span><div class="right"><button class="btn sm" data-act="go" data-view="remind">管理</button></div></div>';
-  if (od.length) h += '<div class="small" style="color:var(--red-ink);font-weight:800">有 ' + od.length + ' 条提醒已经过了日子还没做，记得补上。</div>';
-  if (!ar.length) h += '<div class="empty">还没有每周提醒。比如「每周五 下数据」，设置一次每周都会出现。</div>';
-  ar.forEach(function (r) { h += remRow(r, ws, { showWd: true }); });
-  h += '</section></div><div>';
-  // progress
-  h += '<section class="card"><div class="card-h">' + px('wave', 3) + '<h2>本周进度</h2><span class="sub">' + weekLabel(ws) + '</span></div>' +
-    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + st.pct + '"><i style="width:' + st.pct + '%"></i><b>' + st.pct + '%</b></div>' +
-    '<div class="stats"><div class="stat"><b>' + st.remDone + '/' + st.remTotal + '</b><span>每周提醒</span></div><div class="stat"><b>' + st.itDone + '/' + st.itTotal + '</b><span>本周行程</span></div><div class="stat"><b>' + (7 - twd) + '</b><span>天后到周日</span></div></div></section>';
-  // habits
-  var tk = dkey(t);
-  h += '<section class="card"><div class="card-h">' + px('shell', 3) + '<h2>今日打卡</h2><div class="right"><button class="btn sm" data-act="go" data-view="habit">全部</button></div></div>';
-  if (!S.habits.length) h += '<div class="empty">还没有打卡项，比如「背单词」「运动」。</div><button class="btn sm" data-act="go" data-view="habit">去添加</button>';
-  else {
-    h += '<div class="chips">';
-    S.habits.forEach(function (hb) { var on = !!checked(hb.id, tk); h += '<button class="chip' + (on ? ' on' : '') + '" data-act="toggle-check" data-id="' + esc(hb.id) + '" data-day="' + tk + '" aria-pressed="' + on + '"><span class="dot"></span><span>' + esc(hb.name) + '<br><small>连续 ' + streak(hb.id) + ' 天</small></span></button>'; });
-    h += '</div>';
+  var due = dueReminders();
+  var rems = '<section class="card rems' + (due.length ? '' : ' none') + '"><div class="card-h">' + px('bottle', 3) + '<h2>今天的每周提醒</h2><div class="right"><button class="btn sm" data-act="go" data-view="remind">全部提醒</button></div></div>';
+  if (due.length) due.forEach(function (r) { rems += remRow(r, ws, { showWd: remStatus(r, ws) === 'late' }); });
+  else rems += '<div class="empty">今天没有到期的每周提醒。</div>';
+  rems += '</section>';
+  var open = openTasks(), doneToday = tasksDoneBetween(tk, tk);
+  var tasks = '<section class="card tasks"><div class="card-h">' + px('star', 3) + '<h2>要做的事</h2><span class="sub">' + (open.length ? open.length + ' 件' : '') + '</span></div>' +
+    '<div class="form task-add"><input class="inp grow" id="t-new" placeholder="记一件事，比如：交周报" maxlength="200" data-enter="t-add" autocomplete="off">' +
+    pickRow(S.newPri, 'pick-pri') + '<button class="btn green" id="t-add" data-act="add-task">+ 记下</button></div>';
+  if (!open.length) tasks += '<div class="empty">' + (doneToday.length ? '清单清空啦，今天辛苦了！' : '清单是空的。想到要做的事，就记在上面。') + '</div>';
+  open.forEach(function (it) { tasks += taskRow(it); });
+  if (doneToday.length) {
+    tasks += '<button class="fold" data-act="fold-done" aria-expanded="' + (S.doneOpen ? 'true' : 'false') + '"><span class="tri">▶</span>今天完成 ' + doneToday.length + ' 件</button>';
+    if (S.doneOpen) doneToday.forEach(function (it) { tasks += taskRow(it); });
   }
-  h += '</section></div></div>';
-  return h;
-};
-RENDER.week = function () {
-  var t = today(), ws = addDays(weekStart(t), S.weekOffset * 7), tk = dkey(t), h = '';
-  var ar = activeReminders();
-  h += '<section class="card"><div class="card-h"><div class="weeknav"><span class="lbl">' + weekLabel(ws) + (S.weekOffset === 0 ? '（本周）' : '') + '</span><button class="btn sm" data-act="week-move" data-d="-1">‹ 上一周</button><button class="btn sm" data-act="week-move" data-d="0">回到本周</button><button class="btn sm" data-act="week-move" data-d="1">下一周 ›</button></div>' +
-    '<div class="right"><button class="btn sm" data-act="copy-week">复制上周行程</button></div></div><div class="muted small">每天加上要做的事，做完勾掉；点一项的文字可以改内容、时间，或挪到别的日子。每周提醒（漂流瓶）也会出现在对应的那一天。</div></section>';
-  h += '<div class="days">';
-  for (var i = 0; i < 7; i++) {
-    var d = addDays(ws, i), k = dkey(d), isT = k === tk;
-    var its = itemsOn(k), rems = ar.filter(function (r) { return r.weekday === i + 1 && remStatus(r, ws) !== 'next'; });
-    h += '<section class="day' + (isT ? ' today' : '') + '"><div class="day-h">' + WD[i] + '<span class="d">' + mdCn(d) + '</span>' + (isT ? '<span class="tag today">今天</span>' : '') + '</div>';
-    rems.forEach(function (r) { h += remRow(r, ws, {}); });
-    its.forEach(function (it) { h += itemRow(it); });
-    if (!its.length && !rems.length) h += '<div class="empty">空空的，像退潮的沙滩。</div>';
-    h += '<div class="form"><input class="inp" id="add-' + k + '" placeholder="加一项…" maxlength="200" data-enter="addb-' + k + '"><input class="inp time" id="time-' + k + '" type="time" aria-label="时间（可不填）"><button class="btn green sm" id="addb-' + k + '" data-act="add-item" data-day="' + k + '" data-input="add-' + k + '" data-time="time-' + k + '" aria-label="添加到' + WD[i] + '">+</button></div></section>';
-  }
-  h += '</div>';
-  return h;
+  tasks += '<p class="muted small" style="margin:12px 0 0">没做完的会一直留在这里，第二天打开还在。点感叹号改重要程度，点文字可以修改。</p></section>';
+  return h + '<div class="home-grid">' + rems + tasks + '</div></div>';
 };
 RENDER.remind = function () {
   var ws = weekStart(today()), h = '', twd = wdOf(today());
@@ -825,7 +820,7 @@ RENDER.remind = function () {
     WD.map(function (w, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === twd ? ' selected' : '') + '>每' + w + '</option>'; }).join('') +
     '</select><input class="inp time" id="r-time" type="time" aria-label="提醒时间（可不填）"><button class="btn green" id="r-add" data-act="add-rem">+ 添加</button></div></section>';
   h += '<section class="card"><div class="card-h"><h2>全部提醒</h2><span class="sub">勾选只算本周，下周会自动再出现</span></div>';
-  if (!S.reminders.length) h += '<div class="empty">还没有提醒。试试「每周一 填写本周行程」「每周五 下数据」。</div>';
+  if (!S.reminders.length) h += '<div class="empty">还没有提醒。试试「每周一 想想这周要做的事」「每周五 下数据」。</div>';
   for (var w = 1; w <= 7; w++) {
     var list = S.reminders.filter(function (r) { return r.weekday === w; }).sort(byTime);
     if (!list.length) continue;
@@ -867,15 +862,14 @@ RENDER.history = function () {
     var ws = addDays(cws, -7 * k), we = addDays(ws, 6), wk = dkey(ws), st = weekStats(ws);
     var checks = S.checkins.filter(function (c) { return c.day >= wk && c.day <= dkey(we); });
     var open = !!S.histOpen[k];
-    h += '<div class="hist' + (open ? ' open' : '') + '"><button data-act="hist" data-k="' + k + '" aria-expanded="' + open + '"><span class="tri">▶</span>' + px('calendar', 2) + '<span>' + (k === 0 ? '本周 · ' : '') + weekLabel(ws) + '</span><span class="sum">提醒 ' + st.remDone + '/' + st.remTotal + ' · 行程 ' + st.itDone + '/' + st.itTotal + ' · 打卡 ' + checks.length + ' 次</span></button>';
+    h += '<div class="hist' + (open ? ' open' : '') + '"><button data-act="hist" data-k="' + k + '" aria-expanded="' + open + '"><span class="tri">▶</span>' + px('calendar', 2) + '<span>' + (k === 0 ? '本周 · ' : '') + weekLabel(ws) + '</span><span class="sum">做完 ' + st.tasks.length + ' 件事 · 提醒 ' + st.remDone + '/' + st.remTotal + ' · 打卡 ' + checks.length + ' 次</span></button>';
     if (open) {
       h += '<div class="body">';
+      h += '<h4>做完的事</h4>' + (st.tasks.length ? '<ul>' + st.tasks.map(function (i) { var d = dparse(doneDay(i)); return '<li>' + WD[wdOf(d) - 1] + ' ' + md(d) + '　<span class="pri-mini">' + bang(pri(i)) + '</span> ' + esc(i.title) + '</li>'; }).join('') + '</ul>' : '<div class="muted small">没有</div>');
       var dr = st.rem.filter(function (r) { return doneRow(r.id, wk); });
       var missed = st.rem.filter(function (r) { return !doneRow(r.id, wk); });
-      var di = itemsInWeek(ws).filter(function (i) { return i.done; }).sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : byTime(a, b); });
       h += '<h4>完成的每周提醒</h4>' + (dr.length ? '<ul>' + dr.map(function (r) { return '<li>' + WD[r.weekday - 1] + '　' + esc(r.title) + '</li>'; }).join('') + '</ul>' : '<div class="muted small">没有</div>');
       if (missed.length && k > 0) h += '<h4>没做的提醒</h4><ul>' + missed.map(function (r) { return '<li>' + WD[r.weekday - 1] + '　' + esc(r.title) + '</li>'; }).join('') + '</ul>';
-      h += '<h4>完成的行程</h4>' + (di.length ? '<ul>' + di.map(function (i) { var d = dparse(i.day); return '<li>' + WD[wdOf(d) - 1] + ' ' + md(d) + '　' + (i.start_time ? hm(i.start_time) + ' ' : '') + esc(i.title) + '</li>'; }).join('') + '</ul>' : '<div class="muted small">没有</div>');
       var per = S.habits.map(function (hb) { return [hb.name, checks.filter(function (c) { return c.habit_id === hb.id; }).length]; }).filter(function (x) { return x[1] > 0; });
       h += '<h4>打卡</h4>' + (per.length ? '<ul>' + per.map(function (x) { return '<li>' + esc(x[0]) + '：' + x[1] + ' 天</li>'; }).join('') + '</ul>' : '<div class="muted small">没有</div>');
       h += '</div>';
@@ -954,7 +948,7 @@ function onSession(session) {
   else { leaveApp(); showLogin(); }
 }
 function enterApp() {
-  S.loaded = false; S.loadError = null; S.sync = 'idle'; S.itemsRange = null;
+  S.loaded = false; S.loadError = null; S.sync = 'idle'; S.doneOpen = false;
   $('#app').innerHTML = '';
   renderShell(); renderMain(true); renderBuddy();
   refreshAll().then(function () { if (S.loaded) sayContext(); });
@@ -985,49 +979,47 @@ function refocus(id) { var el = document.getElementById(id); if (el && window.ma
 function rerender() { renderMain(true); }
 function findBy(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
 
-function addItem(day, title, time, focusId) {
-  if (!title) { toast('先写点什么再添加吧'); return; }
-  var row = { id: uuid(), user_id: S.user.id, day: day, title: title.slice(0, 200), start_time: time || null, done: false, created_at: new Date().toISOString() };
-  S.items.push(row); rerender(); refocus(focusId);
+function addTask() {
+  var title = val('t-new');
+  if (!title) { toast('先写下要做的事'); return; }
+  var row = { id: uuid(), user_id: S.user.id, day: dkey(today()), title: title.slice(0, 200), priority: S.newPri, done: false, done_at: null, created_at: new Date().toISOString() };
+  S.items.push(row); clear('t-new'); S.newPri = 1; rerender(); refocus('t-new');
   remote(function () { return tbl('schedule_items').insert(row); });
 }
-function toggleItem(id, el) {
+function toggleTask(id, el) {
   var it = findBy(S.items, id); if (!it) return;
-  it.done = !it.done; if (it.done) celebrate(el);
-  rerender(); maybeCheer();
-  remote(function () { return tbl('schedule_items').update({ done: it.done }).eq('id', id); });
+  it.done = !it.done; it.done_at = it.done ? new Date().toISOString() : null;
+  if (it.done) celebrate(el);
+  rerender();
+  if (it.done) cheerTask(it);
+  remote(function () { return tbl('schedule_items').update({ done: it.done, done_at: it.done_at }).eq('id', id); });
 }
-function delItem(id) {
+function cyclePri(id) {
+  var it = findBy(S.items, id); if (!it) return;
+  var p = pri(it) % 3 + 1; it.priority = p; rerender();
+  toast('「' + it.title + '」改成 ' + bang(p) + ' ' + PRI[p]);
+  remote(function () { return tbl('schedule_items').update({ priority: p }).eq('id', id); });
+}
+function delTask(id) {
   var it = findBy(S.items, id); if (!it) return;
   S.items = S.items.filter(function (x) { return x.id !== id; }); rerender();
   toast('已删除「' + it.title + '」');
   remote(function () { return tbl('schedule_items').delete().eq('id', id); });
 }
-function editItem(id) {
+var modalPri = 1;
+function editTask(id) {
   var it = findBy(S.items, id); if (!it) return;
-  modal('修改行程', '<label class="field"><span>内容</span><input class="inp" id="m-title" maxlength="200" value="' + esc(it.title) + '"></label><div class="form"><label class="field"><span>日期</span><input class="inp" id="m-day" type="date" value="' + esc(it.day) + '"></label><label class="field"><span>时间（可不填）</span><input class="inp time" id="m-time" type="time" value="' + esc(hm(it.start_time)) + '"></label></div>', function () {
-    var title = val('m-title'), day = val('m-day'), time = val('m-time');
+  modalPri = pri(it);
+  modal('修改这件事', '<label class="field"><span>内容</span><input class="inp" id="m-title" maxlength="200" value="' + esc(it.title) + '"></label><div class="field"><span>重要程度</span><div>' + pickRow(modalPri, 'm-pri') + '</div></div>', function () {
+    var title = val('m-title');
     if (!title) { modalErr('内容不能为空'); return false; }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { modalErr('请选一个日期'); return false; }
-    var patch = { title: title.slice(0, 200), day: day, start_time: time || null };
-    Object.assign(it, patch);
-    if (S.itemsRange && (dparse(day) < S.itemsRange.from || dparse(day) > S.itemsRange.to)) scheduleRefresh(1200);
-    rerender();
+    var patch = { title: title.slice(0, 200), priority: modalPri };
+    Object.assign(it, patch); rerender();
     remote(function () { return tbl('schedule_items').update(patch).eq('id', id); });
   });
 }
-function copyWeek() {
-  var ws = addDays(weekStart(today()), S.weekOffset * 7), prev = addDays(ws, -7);
-  var src = itemsInWeek(prev), have = itemsInWeek(ws).length;
-  if (!src.length) { toast('上一周没有行程可以复制'); return; }
-  var go = function () {
-    var now = Date.now();
-    var rows = src.map(function (s, i) { return { id: uuid(), user_id: S.user.id, day: dkey(addDays(dparse(s.day), 7)), title: s.title, start_time: s.start_time || null, done: false, created_at: new Date(now + i).toISOString() }; });
-    S.items = S.items.concat(rows); rerender(); toast('已复制 ' + rows.length + ' 项到这一周');
-    remote(function () { return tbl('schedule_items').insert(rows); });
-  };
-  if (have) confirmBox('这一周已经有 ' + have + ' 项行程了，还要把上一周的 ' + src.length + ' 项也复制过来吗？', '复制', go);
-  else go();
+function setPick(act, p) {
+  $$('[data-act="' + act + '"]').forEach(function (b) { var on = +b.getAttribute('data-p') === p; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
 }
 function toggleRem(id, wk, el) {
   var ex = doneRow(id, wk);
@@ -1106,7 +1098,7 @@ function toggleCheck(hid, day, el) {
 }
 function seed() {
   var now = Date.now();
-  var rems = [{ title: '填写本周行程', weekday: 1, remind_time: '09:00' }, { title: '下数据', weekday: 5, remind_time: '10:00' }].map(function (r, i) {
+  var rems = [{ title: '想想这周要做的事', weekday: 1, remind_time: '09:00' }, { title: '下数据', weekday: 5, remind_time: '10:00' }].map(function (r, i) {
     return Object.assign({ id: uuid(), user_id: S.user.id, active: true, created_at: new Date(now + i).toISOString() }, r);
   });
   var habits = ['背单词', '运动'].map(function (n, i) { return { id: uuid(), user_id: S.user.id, name: n, created_at: new Date(now + i).toISOString() }; });
@@ -1232,24 +1224,26 @@ function say(line) {
   var b = $('#buddy'); if (!b || !BUDDIES[S.settings.buddy]) return;
   var box = b.querySelector('.say'); if (!box) return;
   box.querySelector('span').textContent = line; box.hidden = false;
-  clearTimeout(S.buddyTimer); S.buddyTimer = setTimeout(function () { box.hidden = true; }, 7000);
+  clearTimeout(S.buddyTimer); S.buddyTimer = setTimeout(function () { box.hidden = true; }, window.matchMedia('(max-width:760px)').matches ? 5000 : 7000);
 }
 function contextLine() {
-  var c = [], tl = todayList(), ws = weekStart(today()), od = overdue();
-  var due = tl.rems.filter(function (r) { return remStatus(r, ws) === 'today'; });
+  var c = [], ws = weekStart(today()), od = overdue(), open = openTasks();
+  var due = dueReminders().filter(function (r) { return remStatus(r, ws) === 'today'; });
+  var top = open.filter(function (i) { return pri(i) === 3; });
+  var old = open.filter(function (i) { return ageDays(i) >= 3; }).sort(function (a, b) { return ageDays(b) - ageDays(a); });
   if (due.length) c.push('今天记得「' + due[0].title + '」哦～');
   if (od.length) c.push('「' + od[0].title + '」还没做，找个空补上吧。');
-  if (!itemsInWeek(ws).length) c.push(wdOf(today()) === 1 ? '新的一周开始啦！先把这周的行程填一填吧。' : '这周的行程还空着，要不要规划一下？');
-  var all = tl.rems.length + tl.items.length;
-  if (all && !due.length && tl.items.every(function (i) { return i.done; })) c.push('今天的事都做完啦，奖励自己一下！');
+  if (top.length) c.push(top.length === 1 ? '先把最优先的「' + top[0].title + '」做了吧。' : '还有 ' + top.length + ' 件 !!! 的事，先挑一件开始。');
+  if (old.length) c.push('「' + old[0].title + '」已经放了 ' + ageDays(old[0]) + ' 天啦，今天要不要解决它？');
+  if (!open.length && tasksDoneBetween(dkey(today()), dkey(today())).length) c.push('清单清空啦，今天辛苦了！');
   return c.length ? c[0] : pick(LINES);
 }
 function sayContext() { say(contextLine()); }
-function maybeCheer() {
-  var tl = todayList(), ws = weekStart(today());
-  var left = tl.rems.filter(function (r) { return remStatus(r, ws) !== 'done'; }).length + tl.items.filter(function (i) { return !i.done; }).length;
-  if (tl.rems.length + tl.items.length > 0 && left === 0) say('今天的事全部完成！海浪都在为你鼓掌。');
-  else if (Math.random() < 0.35) say(pick(['做得好，又完成一件！', '漂亮！离周末又近了一步。', '完成！给自己吹个泡泡庆祝一下。']));
+function maybeCheer() { if (Math.random() < 0.35) say(pick(['做得好，又完成一件！', '漂亮！离周末又近了一步。', '完成！给自己吹个泡泡庆祝一下。'])); }
+function cheerTask(it) {
+  if (!openTasks().length) say('清单清空啦！海浪都在为你鼓掌。');
+  else if (pri(it) === 3) say('最重要的「' + it.title + '」搞定了！');
+  else maybeCheer();
 }
 function celebrate(el) {
   if (!S.settings.motion || !el || !el.getBoundingClientRect) return;
@@ -1280,8 +1274,9 @@ function closeModal() { var m = $('#modal'); if (m) m.remove(); modalOk = null; 
 function confirmBox(text, okText, onOk, danger) { modal('确认一下', '<p>' + esc(text) + '</p>', function () { onOk(); }, okText, danger); }
 function toast(msg, kind) {
   var box = $('#toast'); if (!box) return;
+  while (box.children.length >= 2) box.removeChild(box.firstChild);
   var el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = msg; box.appendChild(el);
-  setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 320); }, kind === 'error' ? 4500 : 2300);
+  setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 320); }, kind === 'error' ? 4500 : 1900);
 }
 
 /* ============================== events ============================== */
@@ -1289,15 +1284,17 @@ document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-act]'); if (!t) return;
   var a = t.getAttribute('data-act'), id = t.getAttribute('data-id');
   switch (a) {
-    case 'go': S.view = t.getAttribute('data-view'); if (S.view === 'week') S.weekOffset = 0; renderShell(); rerender(); window.scrollTo(0, 0); if (Math.random() < 0.3) sayContext(); break;
+    case 'go': S.view = t.getAttribute('data-view'); renderShell(); rerender(); window.scrollTo(0, 0); if (Math.random() < 0.3) sayContext(); break;
     case 'sync': S.sync = 'syncing'; updateSyncPill(); refreshAll(); break;
     case 'retry': S.loadError = null; rerender(); refreshAll(); break;
-    case 'add-item': addItem(t.getAttribute('data-day'), val(t.getAttribute('data-input')), val(t.getAttribute('data-time')), t.getAttribute('data-input')); clear(t.getAttribute('data-input')); clear(t.getAttribute('data-time')); break;
-    case 'toggle-item': toggleItem(id, t); break;
-    case 'del-item': delItem(id); break;
-    case 'edit-item': editItem(id); break;
-    case 'week-move': var dd = +t.getAttribute('data-d'); S.weekOffset = dd === 0 ? 0 : S.weekOffset + dd; ensureWeekLoaded(); rerender(); break;
-    case 'copy-week': copyWeek(); break;
+    case 'add-task': addTask(); break;
+    case 'toggle-task': toggleTask(id, t); break;
+    case 'cycle-pri': cyclePri(id); break;
+    case 'edit-task': editTask(id); break;
+    case 'del-task': delTask(id); break;
+    case 'pick-pri': S.newPri = +t.getAttribute('data-p'); setPick('pick-pri', S.newPri); refocus('t-new'); break;
+    case 'm-pri': modalPri = +t.getAttribute('data-p'); setPick('m-pri', modalPri); break;
+    case 'fold-done': S.doneOpen = !S.doneOpen; rerender(); break;
     case 'toggle-rem': toggleRem(id, t.getAttribute('data-wk'), t); break;
     case 'add-rem': addRem(); break;
     case 'edit-rem': editRem(id); break;
@@ -1313,7 +1310,6 @@ document.addEventListener('click', function (e) {
     case 'save-name': var nm = val('s-name'); if (!nm) { toast('名字不能为空'); break; } saveSetting('workbench_name', nm.slice(0, 30)); toast('已保存'); break;
     case 'seed': seed(); break;
     case 'dismiss-welcome': lsSet(LS.welcome, '1'); rerender(); break;
-    case 'plan-hide': lsSet(LS.planHide, dkey(weekStart(today()))); rerender(); break;
     case 'logout': logout(); break;
     case 'edit-config': lsSet(LS.config, null); location.reload(); break;
     case 'copy-sql': copyText(window.TIDE_SETUP_SQL || '').then(function (ok) { toast(ok ? '已复制，去 Supabase 的 SQL Editor 粘贴并运行' : '复制失败，请展开「查看 SQL」手动复制', ok ? '' : 'error'); }); break;
@@ -1340,14 +1336,6 @@ document.addEventListener('focusout', function () {
     if (S.dirty && view && !(ae && view.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) renderMain(false);
   }, 60);
 });
-function ensureWeekLoaded() {
-  if (!S.itemsRange) return;
-  var ws = addDays(weekStart(today()), S.weekOffset * 7), we = addDays(ws, 6);
-  if (ws < S.itemsRange.from || we > S.itemsRange.to) {
-    S.itemsRange = { from: ws < S.itemsRange.from ? ws : S.itemsRange.from, to: we > S.itemsRange.to ? we : S.itemsRange.to };
-    scheduleRefresh(0);
-  }
-}
 document.addEventListener('visibilitychange', onWake);
 window.addEventListener('focus', onWake);
 window.addEventListener('online', onWake);
